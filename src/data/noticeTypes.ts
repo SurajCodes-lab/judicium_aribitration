@@ -1201,11 +1201,26 @@ export const getAllNoticePairs = (): { slug: string; notice: string }[] =>
   noticeTypes.map((n) => ({ slug: n.parentSlug, notice: n.slug }));
 
 /** Sibling notices under the same pillar, for cross-linking. */
+/**
+ * Sibling notices under the same service pillar.
+ *
+ * Rotated by the current notice's position rather than sliced from the head.
+ * A plain slice always returned the same first four, so where a pillar has
+ * five or more notices the ones at the tail were never linked from any
+ * sibling — `section-271-penalty-notice` had exactly one inbound link in the
+ * whole site, from its own pillar. Rotation is deterministic, which static
+ * generation requires.
+ */
 export const getRelatedNotices = (
   parentSlug: string,
   slug: string,
   limit = 4
-): NoticeType[] =>
-  getNoticesForService(parentSlug)
-    .filter((n) => n.slug !== slug)
-    .slice(0, limit);
+): NoticeType[] => {
+  const pool = getNoticesForService(parentSlug).filter((n) => n.slug !== slug);
+  if (pool.length === 0) return [];
+  const self = getNoticesForService(parentSlug).findIndex(
+    (n) => n.slug === slug
+  );
+  const start = ((self % pool.length) + pool.length) % pool.length;
+  return [...pool.slice(start), ...pool.slice(0, start)].slice(0, limit);
+};

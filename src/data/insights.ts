@@ -1498,14 +1498,34 @@ export function getInsightsByCategory(
     .slice(0, count);
 }
 
+/**
+ * Rotate the candidate list by the current item's position before slicing.
+ *
+ * A plain `.slice(0, limit)` on a fixed-order array always returns the same
+ * head items, so entries near the tail are never surfaced and end up with no
+ * inbound internal links at all — which is what put several of them in
+ * Search Console's "Discovered – currently not indexed" with no referring
+ * page. Rotating distributes the links evenly and is deterministic, which
+ * static generation requires.
+ */
+function rotateFrom<T>(pool: T[], index: number, limit: number): T[] {
+  if (pool.length === 0) return [];
+  const start = ((index % pool.length) + pool.length) % pool.length;
+  return [...pool.slice(start), ...pool.slice(0, start)].slice(0, limit);
+}
+
 export function getRelatedInsights(currentSlug: string, count = 3): InsightArticle[] {
   const current = getInsightBySlug(currentSlug);
   if (!current) return insightsData.slice(0, count);
+  const idx = insightsData.findIndex((a) => a.slug === currentSlug);
   const sameCategory = insightsData.filter(
     (a) => a.slug !== currentSlug && a.category === current.category
   );
   const others = insightsData.filter(
     (a) => a.slug !== currentSlug && a.category !== current.category
   );
-  return [...sameCategory, ...others].slice(0, count);
+  return [
+    ...rotateFrom(sameCategory, idx, count),
+    ...rotateFrom(others, idx, count),
+  ].slice(0, count);
 }

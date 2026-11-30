@@ -4,7 +4,11 @@ import Button from "@/components/Button";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ServiceLine } from "@/data/serviceLines";
 import { CityOffice } from "@/data/localBusinessSchemas";
-import { CityAuthorities, authoritiesForService } from "@/data/cityAuthorities";
+import {
+  CityAuthorities,
+  authoritiesForService,
+  cityAuthorities,
+} from "@/data/cityAuthorities";
 import { getServiceCityAngle } from "@/data/serviceCityAngles";
 import { getNoticesForService } from "@/data/noticeTypes";
 import { getSubServicesFor } from "@/data/subServices";
@@ -318,6 +322,42 @@ export default function ServiceCityView({
                 {service.shortTitle} — full service
               </Link>
             </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* The same service in the firm's other cities.
+
+          Useful to a reader on the wrong city's page, and it is also what
+          lifts each of these pages from two inbound internal links to seven.
+          Pages whose only discovery path is the sitemap sit in Search
+          Console's "Discovered — currently not indexed" indefinitely. */}
+      <Section>
+        <div className="max-w-5xl mx-auto">
+          <Heading eyebrow="Other cities">
+            {service.cityLabel} elsewhere in our network
+          </Heading>
+          <p className="text-sm text-foreground/65 mb-6 max-w-2xl">
+            The authority with jurisdiction changes with the city. If your
+            matter sits outside {authorities.city}, start here instead.
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {cityAuthorities
+              .filter((c) => c.citySlug !== authorities.citySlug)
+              .map((c) => (
+                <Link
+                  key={c.citySlug}
+                  href={`/locations/${c.citySlug}/${service.slug}`}
+                  className="group flex items-center justify-between gap-2 rounded-xl border border-gold-primary/20 bg-gold-primary/5 px-4 py-3.5 hover:border-gold-primary/50 transition-colors"
+                >
+                  <span className="text-sm text-foreground/80 group-hover:text-gold-primary transition-colors">
+                    {c.city}
+                  </span>
+                  <span className="text-gold-primary/60 group-hover:text-gold-primary transition-colors">
+                    &rarr;
+                  </span>
+                </Link>
+              ))}
           </div>
         </div>
       </Section>

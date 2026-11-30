@@ -523,12 +523,21 @@ export const getRelatedTeamMembers = (
 ): TeamMember[] => {
   const current = getTeamMemberBySlug(slug);
   if (!current) return [];
+  const idx = getTeamMembers().findIndex((m) => m.slug === slug);
   const others = getTeamMembers().filter((m) => m.slug !== slug);
   const shared = others.filter((m) =>
     m.practiceAreaSlugs.some((p) => current.practiceAreaSlugs.includes(p))
   );
   const rest = others.filter((m) => !shared.includes(m));
-  return [...shared, ...rest].slice(0, limit);
+  // Rotated, not sliced from the head — see the note on rotateFrom in
+  // glossary.ts. A fixed slice left the advocates listed last with no inbound
+  // link from any colleague's profile.
+  const rotate = <T,>(pool: T[], n: number): T[] => {
+    if (pool.length === 0) return [];
+    const start = ((idx % pool.length) + pool.length) % pool.length;
+    return [...pool.slice(start), ...pool.slice(0, start)].slice(0, n);
+  };
+  return [...rotate(shared, limit), ...rotate(rest, limit)].slice(0, limit);
 };
 
 /** Combined years of practice across the firm — a visible trust signal. */

@@ -100,6 +100,11 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,
+    // Manifests for AI crawlers. Advertised here rather than in sitemap.xml:
+    // they are not pages to index, and listing them there produced a permanent
+    // "Discovered - currently not indexed" row with no referring page.
+    //   ${BASE_URL}/llms.txt
+    //   ${BASE_URL}/llms-full.txt
     host: BASE_URL,
   };
 }

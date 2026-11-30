@@ -271,19 +271,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...insightPages,
     // All practice area detail pages (×20)
     ...practiceAreaPages,
-    // AI / answer-engine discovery files
-    {
-      url: `${BASE_URL}/llms.txt`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/llms-full.txt`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
+    // /llms.txt and /llms-full.txt are deliberately NOT listed here. They are
+    // plain-text manifests for AI crawlers, not indexable pages. Listing them
+    // guaranteed a permanent "Discovered – currently not indexed" row in the
+    // coverage report with "Referring page: None detected", because nothing on
+    // the site links to them and nothing should. They are found by convention
+    // at the root, and are advertised in robots.txt instead.
     // Legal pages
     {
       url: `${BASE_URL}/privacy-policy`,

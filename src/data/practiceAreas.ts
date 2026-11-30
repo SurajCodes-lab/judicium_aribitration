@@ -1912,6 +1912,13 @@ export const getRelatedPracticeAreas = (currentSlug: string, count: number = 4):
   }
 
   // Fall back to positional neighbours (wrapping) to fill any remaining slots.
+  //
+  // This matters more than it looks. Every curated list holds exactly four
+  // entries, so while the caller asked for four this loop never ran — and an
+  // area named in nobody's curated list received no inbound link from any
+  // sibling at all. `defence-aviation-space` was in that position: zero. The
+  // caller now asks for five, leaving one slot for this wrap, which
+  // guarantees every area is linked from at least one other.
   const totalAreas = practiceAreasData.length;
   for (let offset = 1; related.length < count && offset < totalAreas; offset++) {
     const idx = (currentIndex + offset) % totalAreas;

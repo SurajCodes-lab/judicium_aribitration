@@ -828,7 +828,7 @@ export default async function PracticeAreaPage({ params }: PageProps) {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {getRelatedPracticeAreas(slug, 4).map((related) => (
+            {getRelatedPracticeAreas(slug, 5).map((related) => (
               <Link
                 key={related.slug}
                 href={`/practice-areas/${related.slug}`}

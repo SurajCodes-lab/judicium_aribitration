@@ -92,18 +92,38 @@ export function getAllGlossarySlugs(): string[] {
  * (alphabetised, excluding the current term), topped up with other terms so
  * every page links out to a healthy set of related definitions.
  */
+/**
+ * Rotate the candidate list by the current item's position before slicing.
+ *
+ * A plain `.slice(0, limit)` on a fixed-order array always returns the same
+ * head items, so entries near the tail are never surfaced and end up with no
+ * inbound internal links at all — which is what put several of them in
+ * Search Console's "Discovered – currently not indexed" with no referring
+ * page. Rotating distributes the links evenly and is deterministic, which
+ * static generation requires.
+ */
+function rotateFrom<T>(pool: T[], index: number, limit: number): T[] {
+  if (pool.length === 0) return [];
+  const start = ((index % pool.length) + pool.length) % pool.length;
+  return [...pool.slice(start), ...pool.slice(0, start)].slice(0, limit);
+}
+
 export function getRelatedGlossaryTerms(
   slug: string,
   limit = 6
 ): GlossaryTerm[] {
   const current = getGlossaryTermBySlug(slug);
   if (!current) return [];
+  const idx = glossaryTerms.findIndex((t) => t.slug === slug);
   const sameCategory = getGlossaryByCategory(current.category).filter(
     (t) => t.slug !== slug
   );
-  if (sameCategory.length >= limit) return sameCategory.slice(0, limit);
+  if (sameCategory.length >= limit) return rotateFrom(sameCategory, idx, limit);
   const others = glossaryTerms.filter(
     (t) => t.slug !== slug && t.category !== current.category
   );
-  return [...sameCategory, ...others].slice(0, limit);
+  return [
+    ...sameCategory,
+    ...rotateFrom(others, idx, limit - sameCategory.length),
+  ].slice(0, limit);
 }
