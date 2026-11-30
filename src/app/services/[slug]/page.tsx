@@ -14,6 +14,7 @@ import { getPracticeAreaBySlug } from "@/data/practiceAreas";
 import { getNoticesForService } from "@/data/noticeTypes";
 import { getSubServicesFor } from "@/data/subServices";
 import { getFormatsForService } from "@/data/formatTemplates";
+import { cityAuthorities } from "@/data/cityAuthorities";
 import { clampDescription } from "@/lib/seoText";
 import { TEL_LINK, WHATSAPP_LINK } from "@/data/contactInfo";
 
@@ -533,6 +534,49 @@ export default async function ServicePage({ params }: PageProps) {
                   {faq.answer}
                 </p>
               </details>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* This service, by city.
+
+          The counterpart of the block added to /locations/{city}: the pillar
+          now links down to its six city pages, which previously had no inbound
+          link from anywhere. It also gives the pillar a real local signal —
+          those pages name the authority with jurisdiction, which differs by
+          city and is the reason they are not duplicates of each other. */}
+      <Section>
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-10">
+            <div className="inline-block px-4 py-2 bg-gold-primary/10 border border-gold-primary/20 rounded-full mb-4">
+              <span className="text-gold-secondary text-sm font-semibold uppercase tracking-wider">
+                By City
+              </span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gold-primary">
+              {service.cityLabel} by City
+            </h2>
+            <p className="mt-4 text-foreground/65 max-w-2xl mx-auto">
+              The authority with jurisdiction changes with the city. These pages
+              name the one that applies to you.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+            {cityAuthorities.map((c) => (
+              <Link
+                key={c.citySlug}
+                href={`/locations/${c.citySlug}/${service.slug}`}
+                className="group flex items-center justify-between gap-2 bg-bg-alt-dark px-4 py-3.5 rounded-xl border border-gold-primary/20 hover:border-gold-primary/50 transition-all duration-300"
+              >
+                <span className="text-sm sm:text-base text-white group-hover:text-gold-primary font-medium transition-colors">
+                  {c.city}
+                </span>
+                <span className="text-gold-primary/60 group-hover:text-gold-primary transition-colors">
+                  &rarr;
+                </span>
+              </Link>
             ))}
           </div>
         </div>

@@ -14,6 +14,8 @@ import {
 } from "@/data/localBusinessSchemas";
 import { getPracticeAreaBySlug } from "@/data/practiceAreas";
 import { getPracticesForCity } from "@/data/cityPracticeContent";
+import { getServiceLines } from "@/data/serviceLines";
+import { getAllAuthorityCitySlugs } from "@/data/cityAuthorities";
 import { getTestimonialsByCity } from "@/data/testimonials";
 import MapEmbed from "@/components/MapEmbed";
 
@@ -219,6 +221,12 @@ export default async function CityLocationPage({ params }: PageProps) {
   // Prefer the curated city × practice areas (each links to a dedicated local
   // landing page). Fall back to a default set if none are curated for this city.
   const localPracticeSlugs = getPracticesForCity(city).map((e) => e.practiceSlug);
+  // Service pages built for this city. Six of the eight offices have them;
+  // the rest fall through and the block below does not render.
+  const cityServices = getAllAuthorityCitySlugs().includes(office.slug)
+    ? getServiceLines()
+    : [];
+
   const hasLocalPractices = localPracticeSlugs.length > 0;
   const featuredAreas = (
     hasLocalPractices ? localPracticeSlugs : FALLBACK_PRACTICE_SLUGS
@@ -504,6 +512,54 @@ export default async function CityLocationPage({ params }: PageProps) {
           </div>
         </div>
       </Section>
+
+      {/* Services handled from this office.
+
+          These eight pages existed from W2-06 but nothing linked to them —
+          they were reachable only through sitemap.xml, which is why Search
+          Console reported "Referring page: None detected". A sitemap tells
+          Google a URL exists; an internal link tells it the URL matters. */}
+      {cityServices.length > 0 && (
+        <Section>
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-10 sm:mb-12">
+              <div className="inline-block px-4 py-2 bg-gold-primary/10 border border-gold-primary/20 rounded-full mb-4">
+                <span className="text-gold-secondary text-sm font-semibold uppercase tracking-wider">
+                  Services
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gold-primary">
+                Services Handled from {office.city}
+              </h2>
+              <p className="mt-4 text-foreground/65 max-w-2xl mx-auto">
+                Each page sets out the authority with jurisdiction over a{" "}
+                {office.city} business, the deadline that applies, and what we
+                do about it.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+              {cityServices.map((svc) => (
+                <Link
+                  key={svc.slug}
+                  href={`/locations/${office.slug}/${svc.slug}`}
+                  className="group bg-bg-alt-dark p-6 rounded-xl border border-gold-primary/20 hover:border-gold-primary/50 transition-all duration-300 hover:-translate-y-1"
+                >
+                  <div className="w-12 h-12 mb-4 bg-gold-primary/10 border border-gold-primary/20 rounded-lg flex items-center justify-center">
+                    <span className="text-2xl">{svc.icon}</span>
+                  </div>
+                  <h3 className="text-white group-hover:text-gold-primary text-base sm:text-lg font-semibold leading-tight mb-2 transition-colors">
+                    {svc.cityLabel} in {office.city}
+                  </h3>
+                  <p className="text-white/55 text-sm line-clamp-3">
+                    {svc.metaDescription}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </Section>
+      )}
 
       {/* City-specific FAQs */}
       <Section>
