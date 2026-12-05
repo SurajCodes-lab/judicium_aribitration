@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -128,6 +129,7 @@ function generateSchemas(article: InsightArticle) {
     url: pageUrl,
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...pageProvenance({ layer: "phase1" }),
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", ".insight-tldr", ".faq-question", ".faq-answer"],

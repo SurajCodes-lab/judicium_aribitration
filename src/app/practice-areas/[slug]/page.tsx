@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -141,6 +142,7 @@ function generateStructuredData(practiceArea: PracticeArea, slug: string) {
     url: pageUrl,
     mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...pageProvenance({ layer: "phase1" }),
     about: practiceArea.content.relatedActs
       ? practiceArea.content.relatedActs.map((act) => ({
           "@type": "Legislation",
@@ -179,6 +181,7 @@ function generateStructuredData(practiceArea: PracticeArea, slug: string) {
     description: clampDescription(practiceArea.metaDescription),
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...pageProvenance({ layer: "phase1" }),
     primaryImageOfPage: { "@type": "ImageObject", url: `${BASE_URL}/logo.jpeg` },
     speakable: {
       "@type": "SpeakableSpecification",

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
@@ -95,6 +96,7 @@ function buildSchemas() {
     name: "Legal Services — Judicium Arbitration",
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...pageProvenance({ layer: "week1" }),
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     mainEntity: { "@id": `${pageUrl}#services` },
   };

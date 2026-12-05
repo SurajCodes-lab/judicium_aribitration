@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingContact from "@/components/FloatingContact";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
-import { buildAllCitySchemas } from "@/data/localBusinessSchemas";
 
 const playfair = Playfair_Display({
   variable: "--font-geist-sans",
@@ -304,8 +303,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const cityLocalBusinessSchemas = buildAllCitySchemas();
-
   return (
     <html lang="en-IN" className="scroll-smooth">
       <head>
@@ -328,13 +325,13 @@ export default function RootLayout({
             __html: JSON.stringify(speakableSchema),
           }}
         />
-        {cityLocalBusinessSchemas.map((schema, idx) => (
-          <script
-            key={`city-localbusiness-${idx}`}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-          />
-        ))}
+        {/* The eight office LocalBusiness entities are NOT emitted here.
+            Emitting them in the root layout put 11.4 KB of office markup into
+            every page — including pages that define a legal term or profile an
+            advocate — and duplicated the @id already declared by each
+            /locations/{city} page. They now live on the pages a reader would
+            expect them on: /, /contact, /locations, and each city's own pages.
+            See 2.0/week3 entry W3-01. */}
       </head>
       <body
         className={`${playfair.variable} ${inter.variable} antialiased`}

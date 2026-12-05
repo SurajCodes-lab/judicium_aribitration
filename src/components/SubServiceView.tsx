@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -135,6 +136,7 @@ export default function SubServiceView({
       name: sub.h1,
       inLanguage: "en-IN",
       isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+      ...pageProvenance({ layer: "week2", about: `${pageUrl}#service` }),
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       speakable: {
         "@type": "SpeakableSpecification",

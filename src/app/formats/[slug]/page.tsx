@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Section from "@/components/Section";
@@ -143,6 +144,7 @@ function buildSchemas(f: FormatTemplate, parentTitle: string) {
     name: f.h1,
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...pageProvenance({ layer: "week2" }),
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     about: { "@type": "Legislation", name: f.provision },
     mentions: { "@type": "Service", name: parentTitle },

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Section from "@/components/Section";
@@ -128,6 +129,7 @@ function buildSchemas(term: GlossaryTerm) {
     name: `What is ${term.term}?`,
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...pageProvenance({ layer: "phase1", about: `${pageUrl}#definedterm` }),
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", ".glossary-def", ".glossary-explanation"],

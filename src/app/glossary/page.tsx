@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
@@ -70,6 +71,7 @@ function buildSchemas() {
     name: "Arbitration & Commercial Law Glossary (India)",
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...pageProvenance({ layer: "phase1" }),
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", ".glossary-term", ".glossary-def"],

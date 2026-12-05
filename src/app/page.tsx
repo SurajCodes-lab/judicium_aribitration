@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { buildAllCitySchemas } from "@/data/localBusinessSchemas";
 import HomeContent from "@/components/HomeContent";
 import { insightsData } from "@/data/insights";
 
@@ -237,6 +238,15 @@ const qaPageSchema = {
 export default function Home() {
   return (
     <>
+      {/* The firm's eight offices. Emitted here rather than in the root
+          layout, where they were duplicated onto all 268 pages — see W3-01. */}
+      {buildAllCitySchemas().map((schema, idx) => (
+        <script
+          key={`office-${idx}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

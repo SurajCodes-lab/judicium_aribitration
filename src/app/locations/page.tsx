@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
+import { buildAllCitySchemas } from "@/data/localBusinessSchemas";
 import Link from "next/link";
 import Section from "@/components/Section";
 import { LawIcons } from "@/components/Icons";
@@ -44,6 +46,7 @@ const locationsCollectionPage = {
     "Judicium Arbitration offices across 8 North Indian cities — addresses, hours, and consultation booking for each.",
   inLanguage: "en-IN",
   isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+  ...pageProvenance({ layer: "phase1" }),
   about: { "@type": "LegalService", "@id": `${BASE_URL}/#organization` },
 };
 
@@ -81,6 +84,15 @@ const locationsBreadcrumb = {
 export default function LocationsPage() {
   return (
     <main className="min-h-screen pt-20 sm:pt-22 md:pt-24 bg-bg-dark">
+      {/* The firm's eight offices. Emitted here rather than in the root
+          layout, where they were duplicated onto all 268 pages — see W3-01. */}
+      {buildAllCitySchemas().map((schema, idx) => (
+        <script
+          key={`office-${idx}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(locationsCollectionPage) }}

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
@@ -77,6 +78,7 @@ const practiceAreasCollectionPage = {
     "Comprehensive legal services across 20+ practice areas including arbitration, banking, corporate, IP, real estate, and more.",
   inLanguage: "en-IN",
   isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+  ...pageProvenance({ layer: "phase1" }),
   about: { "@type": "LegalService", "@id": `${BASE_URL}/#organization` },
   mainEntity: { "@id": `${BASE_URL}/practice-areas#itemlist` },
 };

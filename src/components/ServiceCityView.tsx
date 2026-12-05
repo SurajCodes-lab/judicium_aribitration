@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ServiceLine } from "@/data/serviceLines";
-import { CityOffice } from "@/data/localBusinessSchemas";
+import {
+  CityOffice,
+  buildCityLocalBusinessSchema,
+} from "@/data/localBusinessSchemas";
 import {
   CityAuthorities,
   authoritiesForService,
@@ -67,6 +71,11 @@ export default function ServiceCityView({
   const h1 = `${service.cityLabel} Lawyers in ${authorities.city}`;
 
   const schemas = [
+    // The office with jurisdiction over this page's subject. Previously these
+    // pages carried all eight offices, inherited from the root layout, which
+    // told a parser a Gurgaon GST page was equally about Prayagraj. Now one
+    // office, the right one. See W3-01.
+    buildCityLocalBusinessSchema(office),
     {
       "@context": "https://schema.org",
       "@type": "Service",
@@ -144,6 +153,7 @@ export default function ServiceCityView({
       name: h1,
       inLanguage: "en-IN",
       isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+      ...pageProvenance({ layer: "week2b", about: `${pageUrl}#service` }),
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       speakable: {
         "@type": "SpeakableSpecification",

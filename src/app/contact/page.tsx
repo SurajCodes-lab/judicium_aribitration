@@ -1,4 +1,6 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
+import { buildAllCitySchemas } from "@/data/localBusinessSchemas";
 import Link from "next/link";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
@@ -70,6 +72,7 @@ const contactFaqSchema = {
 const contactPointSchema = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
+  ...pageProvenance({ layer: "phase1" }),
   "@id": "https://www.judiciumarbitration.com/contact#contactpage",
   name: "Contact Judicium Arbitration",
   description:
@@ -132,6 +135,15 @@ export default function ContactPage() {
   return (
     <main className="min-h-screen pt-20 sm:pt-22 md:pt-24">
       {/* Structured data for contact page */}
+      {/* The firm's eight offices. Emitted here rather than in the root
+          layout, where they were duplicated onto all 268 pages — see W3-01. */}
+      {buildAllCitySchemas().map((schema, idx) => (
+        <script
+          key={`office-${idx}`}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactFaqSchema) }}

@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -158,6 +159,7 @@ function buildSchemas(member: TeamMember) {
     name: `${member.name} — ${member.title}`,
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...pageProvenance({ layer: "week1", about: `${pageUrl}#person` }),
     mainEntity: { "@id": `${pageUrl}#person` },
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     speakable: {
