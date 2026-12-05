@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { pageProvenance } from "@/lib/schemaGraph";
+import { legislationIn, legislationCitations } from "@/data/legislation";
+import { pageProvenance, placeRef } from "@/lib/schemaGraph";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Breadcrumbs from "@/components/Breadcrumbs";
@@ -153,7 +154,20 @@ export default function ServiceCityView({
       name: h1,
       inLanguage: "en-IN",
       isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
-      ...pageProvenance({ layer: "week2b", about: `${pageUrl}#service` }),
+      ...legislationCitations(legislationIn(service.statutes, service.intro)),
+      ...pageProvenance({
+        layer: "week2b",
+        about: `${pageUrl}#service`,
+        mentions: [
+          placeRef(office.slug, authorities.city),
+          {
+            "@type": "Service",
+            "@id": `${BASE_URL}/services/${service.slug}#service`,
+            name: service.title,
+            url: `${BASE_URL}/services/${service.slug}`,
+          },
+        ],
+      }),
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       speakable: {
         "@type": "SpeakableSpecification",

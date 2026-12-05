@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { legislationIn, legislationCitations } from "@/data/legislation";
 import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -129,6 +130,7 @@ function buildSchemas(term: GlossaryTerm) {
     name: `What is ${term.term}?`,
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...legislationCitations(legislationIn(term.relatedActs)),
     ...pageProvenance({ layer: "phase1", about: `${pageUrl}#definedterm` }),
     speakable: {
       "@type": "SpeakableSpecification",

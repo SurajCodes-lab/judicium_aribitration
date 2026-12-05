@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { legislationIn, legislationCitations } from "@/data/legislation";
 import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import Image from "next/image";
@@ -129,6 +130,7 @@ function generateSchemas(article: InsightArticle) {
     url: pageUrl,
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...legislationCitations(legislationIn(article.relatedActs)),
     ...pageProvenance({ layer: "phase1" }),
     speakable: {
       "@type": "SpeakableSpecification",

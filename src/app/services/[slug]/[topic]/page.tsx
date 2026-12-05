@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { legislationIn, legislationCitations } from "@/data/legislation";
 import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -186,6 +187,7 @@ function buildSchemas(n: NoticeType, parentTitle: string) {
     name: n.h1,
     inLanguage: "en-IN",
     isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
+    ...legislationCitations(legislationIn(n.statutes, n.provision)),
     ...pageProvenance({ layer: "week1" }),
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     speakable: {

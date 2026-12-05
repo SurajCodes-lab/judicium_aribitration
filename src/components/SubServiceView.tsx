@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { legislationIn, legislationCitations } from "@/data/legislation";
 import { pageProvenance } from "@/lib/schemaGraph";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
@@ -136,7 +137,19 @@ export default function SubServiceView({
       name: sub.h1,
       inLanguage: "en-IN",
       isPartOf: { "@type": "WebSite", "@id": `${BASE_URL}/#website` },
-      ...pageProvenance({ layer: "week2", about: `${pageUrl}#service` }),
+      ...legislationCitations(legislationIn(sub.statutes, sub.intro)),
+      ...pageProvenance({
+        layer: "week2",
+        about: `${pageUrl}#service`,
+        mentions: [
+          {
+            "@type": "Service",
+            "@id": `${BASE_URL}/services/${sub.parentSlug}#service`,
+            name: parent.title,
+            url: `${BASE_URL}/services/${sub.parentSlug}`,
+          },
+        ],
+      }),
       breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
       speakable: {
         "@type": "SpeakableSpecification",
