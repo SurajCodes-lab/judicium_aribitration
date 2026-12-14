@@ -66,3 +66,38 @@ export const PHONE_NUMBERS = [
 
 /** Business hours, displayed in CTAs and structured data. */
 export const HOURS_DISPLAY = "Mon – Fri: 9:00 AM – 6:00 PM IST";
+
+/**
+ * A WhatsApp link carrying a message the visitor has already written.
+ *
+ * Used when the enquiry form cannot deliver. Until `SHEETS_WEBHOOK_URL` is
+ * configured, `/api/contact` returns 503 and every submission is lost — the
+ * visitor had typed out their whole matter and was then asked to start again
+ * somewhere else. Almost nobody does.
+ *
+ * This carries what they wrote into WhatsApp, which works today, so the lead
+ * survives a channel that does not.
+ */
+export function whatsappWithMessage(parts: {
+  name?: string;
+  phone?: string;
+  email?: string;
+  practiceArea?: string;
+  message?: string;
+  sourcePage?: string;
+}): string {
+  const lines = [
+    "Enquiry from judiciumarbitration.com",
+    "",
+    parts.name ? `Name: ${parts.name}` : "",
+    parts.phone ? `Phone: ${parts.phone}` : "",
+    parts.email ? `Email: ${parts.email}` : "",
+    parts.practiceArea ? `Matter: ${parts.practiceArea}` : "",
+    parts.sourcePage ? `Page: ${parts.sourcePage}` : "",
+    "",
+    parts.message ?? "",
+  ].filter((l) => l !== "");
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    lines.join("\n")
+  )}`;
+}

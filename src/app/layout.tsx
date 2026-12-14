@@ -128,7 +128,20 @@ const speakableSchema = {
   url: BASE_URL,
   speakable: {
     "@type": "SpeakableSpecification",
-    cssSelector: ["h1", "h2", ".hero-subtitle", ".faq-question", ".faq-answer"],
+    // Only selectors that are true on EVERY page belong in a site-wide
+    // speakable declaration. An audit of the built HTML found 705 of 1,884
+    // speakable assertions matched no element at all:
+    //
+    //   .hero-subtitle   declared on 297 pages, used on 0 - a dead class
+    //   .faq-question    declared on 297, present on 93
+    //   .faq-answer      declared on 297, present on 93
+    //
+    // speakable tells an assistant which parts of a page are worth reading
+    // aloud or quoting. Pointing it at elements that do not exist asserts
+    // something false, which is the same failure as the office entities in
+    // W3-01. The pages that genuinely have FAQ markup declare those two
+    // selectors themselves, page-level, where they are accurate.
+    cssSelector: ["h1", "h2"],
   },
 };
 

@@ -5,7 +5,12 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Button from "@/components/Button";
 import { trackContact } from "@/lib/analytics";
-import { PHONE_DISPLAY, TEL_LINK, WHATSAPP_LINK } from "@/data/contactInfo";
+import {
+  PHONE_DISPLAY,
+  TEL_LINK,
+  WHATSAPP_LINK,
+  whatsappWithMessage,
+} from "@/data/contactInfo";
 
 const FIRM_EMAIL = "Judiciumarbitration@gmail.com";
 
@@ -64,6 +69,16 @@ export default function ContactForm() {
     "idle" | "sending" | "sent" | "failed"
   >("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
+  // Held so a failed submission can be carried into WhatsApp rather than
+  // discarded. See W4-03.
+  const [lastSubmission, setLastSubmission] = useState<{
+    name?: string;
+    phone?: string;
+    email?: string;
+    practiceArea?: string;
+    message?: string;
+    sourcePage?: string;
+  }>({});
 
   const validate = (data: FormData): FieldErrors => {
     const next: FieldErrors = {};
@@ -102,18 +117,21 @@ export default function ContactForm() {
     setStatus("sending");
 
     try {
+      const payload = {
+        name: (data.get("name") as string)?.trim(),
+        email: (data.get("email") as string)?.trim(),
+        phone: (data.get("phone") as string)?.trim(),
+        practiceArea,
+        message: (data.get("message") as string)?.trim(),
+        company: (data.get("company") as string) ?? "",
+        sourcePage: pathname,
+      };
+      setLastSubmission(payload);
+
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: (data.get("name") as string)?.trim(),
-          email: (data.get("email") as string)?.trim(),
-          phone: (data.get("phone") as string)?.trim(),
-          practiceArea,
-          message: (data.get("message") as string)?.trim(),
-          company: (data.get("company") as string) ?? "",
-          sourcePage: pathname,
-        }),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) {
@@ -182,30 +200,49 @@ export default function ContactForm() {
         <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
+      {/* A failed submission must not cost the firm the enquiry.
+
+          What the visitor typed is carried into WhatsApp pre-filled, so
+          sending it is one tap rather than retyping the whole matter
+          somewhere else. The WhatsApp button leads; the other routes follow
+          as alternatives. */}
       {status === "failed" && (
         <div
           role="alert"
-          className="rounded-xl border border-red-400/40 bg-red-500/10 p-4"
+          className="rounded-xl border border-gold-primary/40 bg-gold-primary/10 p-5"
         >
-          <p className="text-sm text-red-200 font-semibold mb-1">
-            We could not send that just now.
+          <p className="text-sm text-gold-primary font-semibold mb-1.5">
+            That did not send — but your message is not lost.
           </p>
-          <p className="text-xs text-red-100/80 leading-relaxed">
-            Please try again, or reach us directly —{" "}
-            <a href={TEL_LINK} className="underline font-semibold">
+          <p className="text-xs text-foreground/75 leading-relaxed mb-4">
+            Send it straight to us on WhatsApp instead. Everything you have
+            written is already in the message, so it is one tap.
+          </p>
+
+          <a
+            href={whatsappWithMessage(lastSubmission)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() =>
+              trackContact("whatsapp", "contact_form_fallback", {
+                practice_area: lastSubmission.practiceArea || "unspecified",
+              })
+            }
+            className="inline-flex items-center gap-2 rounded-lg bg-gold-primary px-5 py-2.5 text-sm font-semibold text-bg-dark hover:bg-gold-secondary transition-colors"
+          >
+            Send on WhatsApp
+          </a>
+
+          <p className="mt-4 text-xs text-foreground/60 leading-relaxed">
+            Or call{" "}
+            <a href={TEL_LINK} className="underline font-semibold text-gold-primary/90">
               {PHONE_DISPLAY}
-            </a>
-            ,{" "}
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline font-semibold"
-            >
-              WhatsApp
             </a>{" "}
-            or{" "}
-            <a href={`mailto:${FIRM_EMAIL}`} className="underline font-semibold">
+            or email{" "}
+            <a
+              href={`mailto:${FIRM_EMAIL}`}
+              className="underline font-semibold text-gold-primary/90"
+            >
               {FIRM_EMAIL}
             </a>
             .
