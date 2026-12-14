@@ -557,6 +557,568 @@ export const practiceSupport: PracticeSupport[] = [
     ],
     order: 6,
   },
+  {
+    slug: "sarfaesi-possession-section-13",
+    parentSlug: "banking-finance",
+    title: "SARFAESI Possession under Section 13",
+    seoTitle: "SARFAESI Section 13 Possession",
+    h1: "SARFAESI Possession Proceedings under Section 13",
+    shortTitle: "SARFAESI possession",
+    metaDescription:
+      "Section 13(2) demand notices, symbolic and physical possession, and Section 14 applications to the Magistrate. We act for lenders and borrowers.",
+    keywords: [
+      "SARFAESI Section 13 notice",
+      "symbolic possession SARFAESI",
+      "Section 14 District Magistrate application",
+      "SARFAESI lawyer Delhi",
+    ],
+    provision: "Sections 13 and 14, SARFAESI Act, 2002",
+    intro:
+      "Enforcement of a security interest without going to court \u2014 the lender's fastest route to a secured asset, and the borrower's shortest window to stop it. We act on both sides of these proceedings.",
+    whenToAct:
+      "For a lender, once the account is classified a non-performing asset. For a borrower, the day the Section 13(2) demand notice arrives \u2014 the sixty-day period runs from service and representations under Section 13(3A) have to be made inside it.",
+    whatWeDo: [
+      "Section 13(2) demand notices and the computation behind them",
+      "Replies and representations under Section 13(3A) for borrowers",
+      "Taking symbolic and physical possession under Section 13(4)",
+      "Section 14 applications to the District Magistrate for assistance",
+      "Sale notices, auction process and challenges to valuation",
+      "Defending possession where the security interest or the classification is disputed",
+    ],
+    weNeedFromYou: [
+      "The loan and security documents, including the mortgage deed",
+      "The account statement and the NPA classification date",
+      "The Section 13(2) notice and proof of its service",
+      "Any representation already made and the reply received",
+      "The title documents and valuation reports for the secured asset",
+    ],
+    process: [
+      {
+        title: "Fix the sixty-day clock",
+        detail:
+          "Everything turns on the date the Section 13(2) notice was served. For a borrower that date sets the window for a representation; for a lender it sets when possession can lawfully follow.",
+      },
+      {
+        title: "Representation before possession, not after",
+        detail:
+          "A Section 13(3A) representation must be considered and replied to with reasons. A borrower who waits until possession is taken has lost the cheapest point of intervention.",
+      },
+      {
+        title: "Possession, then the Magistrate if needed",
+        detail:
+          "Symbolic possession is usually taken first. Where physical possession is resisted, a Section 14 application asks the District Magistrate to assist, and that application has its own procedural requirements.",
+      },
+    ],
+    forum: [
+      "Debts Recovery Tribunal \u2014 securitisation applications under Section 17",
+      "District Magistrate or Chief Metropolitan Magistrate \u2014 Section 14 assistance",
+      "High Court \u2014 writ jurisdiction in limited circumstances",
+    ],
+    timeline:
+      "Sixty days from the Section 13(2) notice before possession can be taken; Section 14 applications commonly take several weeks to months depending on the district.",
+    costDrivers: [
+      "Whether possession is resisted and physical possession becomes necessary",
+      "Whether the borrower files a securitisation application under Section 17",
+      "The number of secured assets and whether they are in different districts",
+      "Disputes over valuation and the conduct of the auction",
+    ],
+    faqs: [
+      {
+        question: "How long does a borrower have after a SARFAESI Section 13(2) notice?",
+        answer:
+          "Sixty days from service of the notice. Within that period the borrower may make a representation or objection under Section 13(3A), which the secured creditor must consider and reply to with reasons. Possession under Section 13(4) can follow once the sixty days expire.",
+      },
+      {
+        question: "Can SARFAESI possession be challenged?",
+        answer:
+          "Yes, by a securitisation application to the Debts Recovery Tribunal under Section 17, within the period prescribed from the measure complained of. Common grounds include a defective notice, wrong NPA classification, a representation not properly considered, or the asset falling outside the Act.",
+      },
+      {
+        question: "What is the difference between symbolic and physical possession?",
+        answer:
+          "Symbolic possession is a formal act \u2014 a notice affixed at the property \u2014 asserting the secured creditor's right without displacing the occupant. Physical possession actually removes the occupant and usually requires the assistance of the District Magistrate under Section 14 where it is resisted.",
+      },
+      {
+        question: "Does a writ petition lie against SARFAESI action?",
+        answer:
+          "Only in limited circumstances. Courts generally require the borrower to use the statutory remedy under Section 17 before the Tribunal, and entertain writ petitions only where there is a jurisdictional defect or a clear violation of natural justice.",
+      },
+    ],
+    readAlso: [
+      { label: "SARFAESI Act \u2014 glossary", href: "/glossary/sarfaesi-act" },
+      { label: "Debts Recovery Tribunal \u2014 glossary", href: "/glossary/debt-recovery-tribunal-drt" },
+      { label: "Recovering money \u2014 the options compared", href: "/guides/money-recovery-options-compared" },
+    ],
+    order: 7,
+  },
+  {
+    slug: "drt-securitisation-application-section-17",
+    parentSlug: "banking-finance",
+    title: "Securitisation Application before the DRT",
+    seoTitle: "DRT Securitisation Application",
+    h1: "Securitisation Applications under Section 17",
+    shortTitle: "Section 17 DRT application",
+    metaDescription:
+      "The borrower's statutory remedy against SARFAESI measures \u2014 filed before the Debts Recovery Tribunal, with stay, limitation and pre-deposit all in issue.",
+    keywords: [
+      "Section 17 securitisation application",
+      "DRT application against SARFAESI",
+      "stay of SARFAESI possession",
+      "DRT lawyer Delhi",
+    ],
+    provision: "Section 17, SARFAESI Act, 2002",
+    intro:
+      "The borrower's remedy once a secured creditor has taken a measure under Section 13(4). It is a statutory application to the Debts Recovery Tribunal, and it is the route courts expect to be used before any writ petition.",
+    whenToAct:
+      "As soon as a measure under Section 13(4) is taken \u2014 typically possession. Limitation runs from the measure complained of, and an application filed after possession has been handed to an auction purchaser is a far harder case.",
+    whatWeDo: [
+      "Securitisation applications under Section 17 and interim stay applications",
+      "Challenges to NPA classification and to the computation of dues",
+      "Objections to the conduct of a sale or auction and to valuation",
+      "Applications for restoration of possession where measures are set aside",
+      "Appeals to the Debts Recovery Appellate Tribunal under Section 18",
+      "Acting for secured creditors defending these applications",
+    ],
+    weNeedFromYou: [
+      "The Section 13(2) notice and the possession notice",
+      "Loan documents, security documents and the account statement",
+      "Your representation under Section 13(3A) and the creditor's reply",
+      "Any sale or auction notice already published",
+      "Proof of payments made and of any settlement discussions",
+    ],
+    process: [
+      {
+        title: "File before the asset is sold",
+        detail:
+          "The practical value of this remedy falls sharply once a sale is confirmed and a third-party purchaser acquires rights. Speed matters more here than in most litigation.",
+      },
+      {
+        title: "Press the stay application properly",
+        detail:
+          "Interim protection is where the application is won or lost in the short term. The Tribunal will look at the strength of the challenge and frequently at whether the borrower is willing to deposit.",
+      },
+      {
+        title: "Attack the measure, not the debt",
+        detail:
+          "The Tribunal is examining whether the SARFAESI measures were lawfully taken. A case built on inability to pay rather than on a defect in the process rarely succeeds.",
+      },
+    ],
+    forum: [
+      "Debts Recovery Tribunal \u2014 Section 17 applications",
+      "Debts Recovery Appellate Tribunal \u2014 Section 18 appeals, subject to pre-deposit",
+    ],
+    timeline:
+      "Interim relief is usually heard within weeks of filing; final disposal commonly takes several months to over a year depending on the Tribunal's list.",
+    costDrivers: [
+      "Whether urgent interim relief has to be pressed",
+      "Whether the NPA classification and account computation are disputed",
+      "Whether an auction has already taken place",
+      "Whether the matter proceeds to appeal, which carries a statutory pre-deposit",
+    ],
+    faqs: [
+      {
+        question: "What is a securitisation application?",
+        answer:
+          "An application under Section 17 of the SARFAESI Act, 2002 by which a borrower or any aggrieved person challenges measures taken by a secured creditor under Section 13(4), such as taking possession or selling the secured asset. It is filed before the Debts Recovery Tribunal.",
+      },
+      {
+        question: "Can the DRT stay a SARFAESI possession?",
+        answer:
+          "Yes, the Tribunal can grant interim relief, including staying further measures or restoring possession. Relief is discretionary and the Tribunal commonly weighs the strength of the challenge against the borrower's willingness to deposit part of the dues.",
+      },
+      {
+        question: "Is there a pre-deposit to appeal a DRT order?",
+        answer:
+          "An appeal to the Debts Recovery Appellate Tribunal under Section 18 requires a statutory pre-deposit of a proportion of the debt, which the Appellate Tribunal may reduce in recorded circumstances but cannot waive entirely.",
+      },
+      {
+        question: "Should I file a writ petition instead?",
+        answer:
+          "Generally not as a first step. Courts expect the statutory remedy under Section 17 to be exhausted, and entertain writ petitions against SARFAESI action only where there is a jurisdictional defect or a clear breach of natural justice.",
+      },
+    ],
+    readAlso: [
+      { label: "Debts Recovery Tribunal \u2014 glossary", href: "/glossary/debt-recovery-tribunal-drt" },
+      { label: "SARFAESI Act \u2014 glossary", href: "/glossary/sarfaesi-act" },
+      { label: "SARFAESI possession under Section 13", href: "/practice-areas/banking-finance/sarfaesi-possession-section-13" },
+    ],
+    order: 8,
+  },
+  {
+    slug: "rera-complaint-builder-delay",
+    parentSlug: "real-estate-urban-development",
+    title: "RERA Complaints for Delayed Possession",
+    seoTitle: "RERA Complaint for Delay",
+    h1: "RERA Complaints for Delayed Possession",
+    shortTitle: "RERA delay complaint",
+    metaDescription:
+      "Filing a RERA complaint against a builder for delayed possession \u2014 refund with interest, or possession with compensation for the period of delay.",
+    keywords: [
+      "RERA complaint builder delay",
+      "delayed possession refund RERA",
+      "RERA complaint filing Delhi NCR",
+      "builder buyer dispute lawyer",
+    ],
+    provision: "Sections 18 and 31, Real Estate (Regulation and Development) Act, 2016",
+    intro:
+      "Where a builder has missed the possession date in the agreement, the allottee can either withdraw and claim a refund with interest, or stay in the project and claim compensation for every month of delay. We file and argue these complaints.",
+    whenToAct:
+      "Once the date for possession stated in the builder-buyer agreement has passed. There is no need to wait for a further promise or an extension letter \u2014 those commonly only delay the claim further.",
+    whatWeDo: [
+      "Complaints before the State Real Estate Regulatory Authority",
+      "Claims for refund with interest where the allottee withdraws",
+      "Claims for delay compensation where the allottee continues in the project",
+      "Challenges to one-sided clauses in the builder-buyer agreement",
+      "Execution of RERA orders where the builder does not pay",
+      "Appeals to the Real Estate Appellate Tribunal",
+    ],
+    weNeedFromYou: [
+      "The builder-buyer agreement and the allotment letter",
+      "All payment receipts and the demand letters you have paid against",
+      "The project's RERA registration particulars",
+      "Any correspondence about the possession date and extensions",
+      "The current status of construction, with photographs if you have them",
+    ],
+    process: [
+      {
+        title: "Decide refund or possession first",
+        detail:
+          "The two remedies lead in different directions and the complaint is drafted differently for each. Withdrawing claims a refund with interest; continuing claims compensation for the delay. The decision should be commercial, not emotional.",
+      },
+      {
+        title: "Fix the agreed possession date on the documents",
+        detail:
+          "The whole claim rests on the date in the agreement and what has been paid against it. Grace periods and force majeure clauses are where builders defend, so they are read closely at the outset.",
+      },
+      {
+        title: "File, and plan for execution",
+        detail:
+          "An order is not money. Builders in distress frequently do not pay, so the execution route and the builder's other projects and assets are considered when the complaint is filed, not afterwards.",
+      },
+    ],
+    forum: [
+      "State Real Estate Regulatory Authority \u2014 complaints under Section 31",
+      "Adjudicating Officer \u2014 where compensation is claimed",
+      "Real Estate Appellate Tribunal \u2014 appeals",
+    ],
+    timeline:
+      "RERA complaints are intended to be decided expeditiously and frequently conclude within months; execution against an unwilling builder commonly takes considerably longer.",
+    costDrivers: [
+      "Whether the claim is for refund or for continuing compensation",
+      "Whether the builder disputes the agreed possession date or relies on force majeure",
+      "Whether execution proceedings become necessary",
+      "Whether the matter proceeds to the Appellate Tribunal",
+    ],
+    faqs: [
+      {
+        question: "What can I claim if a builder delays possession?",
+        answer:
+          "Under Section 18 of the Real Estate (Regulation and Development) Act, 2016 you may either withdraw from the project and claim a refund of amounts paid with interest, or continue and claim interest for every month of delay until possession is handed over. The choice is yours, not the builder's.",
+      },
+      {
+        question: "Where is a RERA complaint filed?",
+        answer:
+          "Before the Real Estate Regulatory Authority of the state in which the project is registered. In the NCR that means separate authorities for Delhi, Haryana and Uttar Pradesh, and the project's location rather than the buyer's residence governs.",
+      },
+      {
+        question: "Does a force majeure clause excuse the delay?",
+        answer:
+          "Only to the extent it genuinely applies and was properly invoked. Authorities examine whether the event actually prevented construction and for how long, and routinely reject blanket reliance on generic clauses to cover years of delay.",
+      },
+      {
+        question: "What if the builder does not pay the RERA order?",
+        answer:
+          "The order is executed as a recovery, and amounts due can be recovered as arrears of land revenue. Execution against a distressed builder is where most of the practical difficulty lies, which is why it is planned for at the filing stage.",
+      },
+    ],
+    readAlso: [
+      { label: "RERA \u2014 glossary", href: "/glossary/rera" },
+      { label: "Real Estate Appellate Tribunal \u2014 glossary", href: "/glossary/real-estate-appellate-tribunal" },
+      { label: "Legal notice to a builder for delayed possession \u2014 format", href: "/formats/legal-notice-builder-delayed-possession-format" },
+    ],
+    order: 9,
+  },
+  {
+    slug: "oppression-mismanagement-nclt",
+    parentSlug: "corporate-commercial",
+    title: "Oppression and Mismanagement Petitions",
+    seoTitle: "Oppression and Mismanagement",
+    h1: "Oppression and Mismanagement Petitions before the NCLT",
+    shortTitle: "Oppression & mismanagement",
+    metaDescription:
+      "Minority shareholder remedies under Sections 241 and 242 \u2014 exclusion from management, dilution of shareholding, and diversion of company funds.",
+    keywords: [
+      "oppression and mismanagement petition",
+      "Section 241 242 Companies Act",
+      "minority shareholder rights India",
+      "NCLT shareholder dispute lawyer",
+    ],
+    provision: "Sections 241 and 242, Companies Act, 2013",
+    intro:
+      "The statutory remedy where those in control of a company run its affairs in a manner oppressive to other members, or prejudicial to the company itself. Most of these petitions arise between founders who are no longer speaking.",
+    whenToAct:
+      "When shareholding is being diluted by an allotment you were excluded from, when board meetings are being held without proper notice, or when company funds are being applied for the benefit of those in control. Acting before an allotment is completed is materially easier than unwinding it afterwards.",
+    whatWeDo: [
+      "Petitions under Sections 241 and 242 before the National Company Law Tribunal",
+      "Urgent applications to restrain allotments, transfers or disposal of assets",
+      "Challenges to board and general meeting proceedings for want of notice",
+      "Claims for the purchase of a minority holding at fair value",
+      "Investigation applications and claims for the return of diverted funds",
+      "Acting for the company and the majority in defending such petitions",
+    ],
+    weNeedFromYou: [
+      "The memorandum, articles and any shareholders' agreement",
+      "The current and historical shareholding pattern",
+      "Notices and minutes of the board and general meetings in issue",
+      "The company's filed financial statements and relevant ROC filings",
+      "Correspondence recording your exclusion or your objections",
+    ],
+    process: [
+      {
+        title: "Secure the position before it changes",
+        detail:
+          "The most common tactic is dilution. An urgent application restraining a proposed allotment or transfer preserves the petitioner's position while the substantive case proceeds.",
+      },
+      {
+        title: "Plead specific acts, not a breakdown of trust",
+        detail:
+          "The Tribunal looks for identified acts that are oppressive or prejudicial. A petition framed as a general falling-out between promoters, without specific transactions and dates, does not succeed.",
+      },
+      {
+        title: "Decide what outcome you actually want",
+        detail:
+          "Reinstatement to the board, an unwinding of transactions, or an exit at fair value are different cases and are pleaded differently. Deciding early shapes everything, including whether valuation evidence is needed.",
+      },
+    ],
+    forum: [
+      "National Company Law Tribunal \u2014 petitions under Sections 241 and 242",
+      "National Company Law Appellate Tribunal \u2014 appeals",
+    ],
+    timeline:
+      "Interim applications are commonly heard within weeks; contested petitions typically run for a year or more, and longer where valuation is disputed.",
+    costDrivers: [
+      "Whether urgent interim relief is required at the outset",
+      "The volume of corporate records and transactions in issue",
+      "Whether valuation evidence is needed for an exit remedy",
+      "Whether parallel proceedings \u2014 civil, criminal or arbitration \u2014 are running",
+    ],
+    faqs: [
+      {
+        question: "Who can file an oppression and mismanagement petition?",
+        answer:
+          "Members meeting the shareholding or numerical thresholds in Section 244 of the Companies Act, 2013. The Tribunal has power to waive those requirements in an appropriate case, and a waiver application is commonly filed alongside the petition where the threshold is not met.",
+      },
+      {
+        question: "What counts as oppression?",
+        answer:
+          "Conduct by those in control that is burdensome, harsh and wrongful towards a member in their capacity as a member \u2014 for example exclusion from management contrary to an understanding, dilution of shareholding through an allotment the member was shut out of, or siphoning of company funds.",
+      },
+      {
+        question: "Can the NCLT order the majority to buy out the minority?",
+        answer:
+          "Yes. Section 242 gives the Tribunal wide powers, including ordering the purchase of a member's shares by other members or by the company. An exit at fair value is frequently the practical outcome where the relationship between promoters has broken down irretrievably.",
+      },
+      {
+        question: "Is an arbitration clause a bar to such a petition?",
+        answer:
+          "Generally no. The statutory jurisdiction of the Tribunal over oppression and mismanagement is not ordinarily displaced by an arbitration clause, though genuinely contractual disputes dressed up as oppression may be referred to arbitration.",
+      },
+    ],
+    readAlso: [
+      { label: "Director Identification Number \u2014 glossary", href: "/glossary/director-identification-number" },
+      { label: "ROC annual compliance calendar", href: "/guides/roc-annual-compliance-calendar" },
+      { label: "Company strike off and revival", href: "/services/company-registration-roc-compliance/company-strike-off-revival-nclt" },
+    ],
+    order: 10,
+  },
+  {
+    slug: "commercial-suit-commercial-courts",
+    parentSlug: "dispute-resolution-litigation",
+    title: "Commercial Suits under the Commercial Courts Act",
+    seoTitle: "Commercial Court Suits",
+    h1: "Commercial Suits under the Commercial Courts Act",
+    shortTitle: "Commercial suits",
+    metaDescription:
+      "Filing and defending commercial disputes above the specified value \u2014 pre-institution mediation, strict timelines, and no second chance on documents.",
+    keywords: [
+      "commercial courts act suit",
+      "commercial suit filing Delhi",
+      "pre-institution mediation commercial",
+      "specified value commercial dispute",
+    ],
+    provision: "Commercial Courts Act, 2015",
+    intro:
+      "Commercial disputes above the specified value are tried under a procedure materially stricter than an ordinary suit \u2014 compressed timelines, mandatory disclosure, and a rule that documents not filed with the pleadings are generally not admitted later.",
+    whenToAct:
+      "Before issuing proceedings. Pre-institution mediation is mandatory unless urgent interim relief is sought, and the documents filed with the plaint largely fix the case you are able to run.",
+    whatWeDo: [
+      "Pre-institution mediation under Section 12A and applications where urgent relief is needed",
+      "Drafting and filing commercial suits with the required statement of truth and disclosure",
+      "Applications for interim relief, attachment and injunction",
+      "Summary judgment applications under Order XIII-A",
+      "Case management hearings and the timetable to trial",
+      "Defending commercial suits, including on jurisdiction and specified value",
+    ],
+    weNeedFromYou: [
+      "The contract and all amendments or purchase orders",
+      "Invoices, delivery documents and the statement of account",
+      "The complete correspondence, including anything unhelpful to you",
+      "Any written acknowledgement of the debt or of the breach",
+      "A chronology of events with dates, as far as you can reconstruct it",
+    ],
+    process: [
+      {
+        title: "Assemble the documents before drafting",
+        detail:
+          "Under this procedure documents not filed with the pleadings are generally shut out. The usual order of work \u2014 file first, gather later \u2014 does real damage here.",
+      },
+      {
+        title: "Deal with pre-institution mediation",
+        detail:
+          "Mediation under Section 12A is a condition precedent unless urgent interim relief is contemplated. Suits filed without it, where no urgency is made out, are liable to be rejected.",
+      },
+      {
+        title: "Use the timetable rather than resist it",
+        detail:
+          "Case management fixes dates for the whole life of the suit. A defendant who misses the window for a written statement loses the right to file it, which is a far harsher consequence than in an ordinary suit.",
+      },
+    ],
+    forum: [
+      "Commercial Court at district level \u2014 disputes of specified value",
+      "Commercial Division of the High Court \u2014 where the High Court has original jurisdiction",
+      "Commercial Appellate Division \u2014 appeals",
+    ],
+    timeline:
+      "The Act contemplates a compressed timetable with written statements within a fixed outer limit and trial on a case-managed schedule; in practice the gain over an ordinary suit is real but varies by court.",
+    costDrivers: [
+      "Whether urgent interim relief is sought at the outset",
+      "The volume of documents requiring disclosure and inspection",
+      "Whether a summary judgment application is viable",
+      "The number of witnesses and the length of trial",
+    ],
+    faqs: [
+      {
+        question: "What is a commercial dispute under the Act?",
+        answer:
+          "A dispute of the kinds listed in Section 2(1)(c) of the Commercial Courts Act, 2015 \u2014 including ordinary transactions of merchants, construction and infrastructure contracts, joint ventures, intellectual property and distribution agreements \u2014 where the subject matter meets the specified value.",
+      },
+      {
+        question: "Is pre-institution mediation compulsory?",
+        answer:
+          "Yes, under Section 12A, unless the suit contemplates urgent interim relief. A suit filed without it, where no urgency is genuinely made out, is liable to be rejected \u2014 and courts examine whether the claim of urgency is real.",
+      },
+      {
+        question: "What happens if the written statement is filed late?",
+        answer:
+          "Under the commercial regime the right to file is forfeited once the outer limit expires, and the court has no discretion to extend it further. This is materially stricter than an ordinary suit and is the single most common way defendants lose ground.",
+      },
+      {
+        question: "Can documents be filed later?",
+        answer:
+          "Generally not. Documents in a party's power and possession must be filed with the pleadings, and leave to file later is granted only on establishing reasonable cause for the earlier non-disclosure.",
+      },
+    ],
+    readAlso: [
+      { label: "Commercial Courts Act \u2014 glossary", href: "/glossary/commercial-courts-act" },
+      { label: "Order 37 summary suit \u2014 glossary", href: "/glossary/order-37-summary-suit" },
+      { label: "Recovering money \u2014 the options compared", href: "/guides/money-recovery-options-compared" },
+    ],
+    order: 11,
+  },
+  {
+    slug: "temporary-injunction-order-39",
+    parentSlug: "dispute-resolution-litigation",
+    title: "Temporary Injunctions under Order 39",
+    seoTitle: "Temporary Injunction Order 39",
+    h1: "Temporary Injunctions under Order 39",
+    shortTitle: "Temporary injunction",
+    metaDescription:
+      "Urgent orders restraining a transfer, a construction or a breach while a suit is pending \u2014 what a court weighs, and what defeats an application.",
+    keywords: [
+      "temporary injunction Order 39",
+      "stay order property transfer",
+      "interim injunction CPC",
+      "injunction lawyer Delhi",
+    ],
+    provision: "Order XXXIX Rules 1 and 2, Code of Civil Procedure, 1908",
+    intro:
+      "An order restraining the other side from doing something \u2014 transferring a property, continuing a construction, invoking a guarantee, acting on a terminated contract \u2014 while the suit is decided. Won or lost almost entirely in the first hearing.",
+    whenToAct:
+      "Immediately. These applications turn on urgency, and delay between learning of the threatened act and applying is the most common reason relief is refused.",
+    whatWeDo: [
+      "Applications under Order XXXIX Rules 1 and 2, with ex parte relief where justified",
+      "Applications restraining alienation, construction or encashment of guarantees",
+      "Opposing injunctions, including on suppression and delay",
+      "Applications for attachment before judgment under Order XXXVIII Rule 5",
+      "Contempt and enforcement where an injunction is breached",
+      "Appeals against orders granting or refusing injunction",
+    ],
+    weNeedFromYou: [
+      "The document creating the right you are protecting \u2014 title, contract or agreement",
+      "Evidence of the threatened act and the date you learned of it",
+      "Any notice or correspondence already exchanged",
+      "Details of any parallel proceedings between the parties",
+      "A frank account of anything unhelpful, which will emerge anyway",
+    ],
+    process: [
+      {
+        title: "Establish all three limbs, not one",
+        detail:
+          "A prima facie case, the balance of convenience, and irreparable harm that damages cannot remedy. Applications fail most often on the third \u2014 a loss that can be compensated in money is not irreparable.",
+      },
+      {
+        title: "Disclose everything",
+        detail:
+          "On an ex parte application the duty of full and frank disclosure is strict. An injunction obtained by suppressing a material fact is liable to be vacated on that ground alone, regardless of the merits.",
+      },
+      {
+        title: "Move immediately",
+        detail:
+          "Delay is read as an admission that the matter is not urgent. An applicant who waited weeks after learning of a threatened transfer has largely answered the question against themselves.",
+      },
+    ],
+    forum: [
+      "Civil courts \u2014 applications in a pending suit",
+      "Commercial Courts \u2014 where the dispute is of specified value",
+      "High Court \u2014 appeals against orders under Order XLIII",
+    ],
+    timeline:
+      "Ex parte relief can be granted on the day of filing in a genuinely urgent matter; an application contested on notice is commonly decided over several hearings.",
+    costDrivers: [
+      "Whether ex parte relief is sought and then contested",
+      "Whether the application is opposed on suppression or delay",
+      "The evidence needed to establish irreparable harm",
+      "Whether the order is appealed",
+    ],
+    faqs: [
+      {
+        question: "What does a court consider before granting a temporary injunction?",
+        answer:
+          "Three things together: whether there is a prima facie case, where the balance of convenience lies, and whether refusing the injunction would cause irreparable harm that an award of damages could not remedy. All three must be satisfied, and the third is where most applications fail.",
+      },
+      {
+        question: "Can an injunction be granted without hearing the other side?",
+        answer:
+          "Yes, ex parte, where the object of granting the injunction would be defeated by delay. The applicant owes a strict duty of full and frank disclosure, and the court will ordinarily require notice to be served and the matter heard shortly afterwards.",
+      },
+      {
+        question: "What happens if an injunction is disobeyed?",
+        answer:
+          "The court may order attachment of property and, in a serious case, detention. Breach of an injunction is treated seriously because the order exists precisely to hold the position while the dispute is decided.",
+      },
+      {
+        question: "Does delay in applying matter?",
+        answer:
+          "Considerably. These applications rest on urgency, and an applicant who delayed after learning of the threatened act invites the inference that no urgency exists. It is among the most common reasons relief is refused.",
+      },
+    ],
+    readAlso: [
+      { label: "Interim relief \u2014 glossary", href: "/glossary/interim-relief" },
+      { label: "Section 9 interim relief \u2014 the arbitration equivalent", href: "/guides/section-9-interim-relief-guide" },
+      { label: "Commercial suits under the Commercial Courts Act", href: "/practice-areas/dispute-resolution-litigation/commercial-suit-commercial-courts" },
+    ],
+    order: 12,
+  },
 ];
 
 export const getPracticeSupport = (): PracticeSupport[] =>

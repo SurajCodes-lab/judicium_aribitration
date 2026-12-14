@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import Section from "@/components/Section";
 import Button from "@/components/Button";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { practiceSupport } from "@/data/practiceSupport";
+import { getPracticeAreaBySlug } from "@/data/practiceAreas";
 import {
   getGlossaryTermBySlug,
   getAllGlossarySlugs,
@@ -151,6 +153,23 @@ export default async function GlossaryTermPage({ params }: PageProps) {
   const schemas = buildSchemas(term);
   const related = getRelatedGlossaryTerms(term.slug);
 
+  // Practice pages that turn on the same statute as this term.
+  //
+  // Derived from the Legislation entities built in W3-03 rather than from a
+  // hand-maintained map: if `legislationIn()` resolves this term and a
+  // support page to the same statute, they are about the same law and the
+  // link is real. Pages added later are connected without anyone wiring
+  // them. Capped at three so a statute like the CPC, which appears almost
+  // everywhere, does not flood the section.
+  const termLaws = new Set(
+    legislationIn(term.relatedActs, term.shortDefinition).map((l) => l.key)
+  );
+  const relatedSupport = practiceSupport
+    .filter((sp) =>
+      legislationIn(sp.provision, sp.intro).some((l) => termLaws.has(l.key))
+    )
+    .slice(0, 3);
+
   return (
     <main className="min-h-screen pt-20 sm:pt-22 md:pt-24 bg-bg-dark">
       {schemas.map((schema, idx) => (
@@ -243,6 +262,51 @@ export default async function GlossaryTermPage({ params }: PageProps) {
           </p>
         </div>
       </Section>
+
+      {/* Where the term is actually used — statute-derived, see above. */}
+      {relatedSupport.length > 0 && (
+        <Section>
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-8">
+              <div className="inline-block px-4 py-2 bg-gold-primary/10 border border-gold-primary/20 rounded-full mb-4">
+                <span className="text-gold-secondary text-sm font-semibold uppercase tracking-wider">
+                  In practice
+                </span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gold-primary">
+                Where this comes up
+              </h2>
+              <p className="mt-3 text-foreground/65 max-w-2xl mx-auto">
+                Matters under the same legislation that we act on.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {relatedSupport.map((sp) => {
+                const area = getPracticeAreaBySlug(sp.parentSlug);
+                return (
+                  <Link
+                    key={sp.slug}
+                    href={`/practice-areas/${sp.parentSlug}/${sp.slug}`}
+                    className="group rounded-xl border border-gold-primary/20 bg-gold-primary/5 p-5 hover:border-gold-primary/50 transition-colors"
+                  >
+                    <span className="block text-white group-hover:text-gold-primary font-semibold text-sm mb-1.5 leading-snug transition-colors">
+                      {sp.shortTitle}
+                    </span>
+                    <span className="block text-xs text-foreground/60 mb-2">
+                      {sp.provision}
+                    </span>
+                    {area && (
+                      <span className="block text-[11px] uppercase tracking-wider text-gold-secondary/70">
+                        {area.shortTitle}
+                      </span>
+                    )}
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </Section>
+      )}
 
       {/* Related terms — internal linking */}
       {related.length > 0 && (
