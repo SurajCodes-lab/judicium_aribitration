@@ -180,7 +180,9 @@ const serviceCatalogueSchema = {
 };
 
 export const metadata: Metadata = {
-  title: "Judicium Arbitration | Leading Arbitration Services in North India",
+  // The layout appends " | Judicium Arbitration" — repeating the brand
+  // here rendered it twice on the homepage. See W4-10.
+  title: "Arbitration & ADR Lawyers, North India",
   description:
     "Premier arbitration & dispute resolution lawyers in Delhi NCR, Chandigarh, Jaipur & across North India. 20+ years' experience, 500+ commercial cases resolved.",
   // Week 10: meta `keywords` removed site-wide — keyword targeting is handled in

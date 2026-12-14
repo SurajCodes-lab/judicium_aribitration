@@ -27,7 +27,7 @@ const BASE_URL = "https://www.judiciumarbitration.com";
 
 export const metadata: Metadata = {
   // Suffix comes from the root layout template.
-  title: "Our Advocates — Arbitration Lawyers & Legal Team",
+  title: "Our Advocates — Arbitration Lawyers",
   description:
     "Arbitration lawyers and advocates at Judicium Arbitration — partners and associates practising across Delhi NCR, Haryana, Punjab and Rajasthan.",
   alternates: {

@@ -44,7 +44,18 @@ export async function generateMetadata({
   if (!term) return { title: "Term Not Found" };
 
   const pageUrl = `${BASE_URL}/glossary/${term.slug}`;
-  const title = `What is ${term.term}? — Definition`;
+  // "What is X? — Definition" plus the 23-character brand suffix overflows
+  // the ~62 characters Google renders for any term longer than about 20.
+  // That was 28 of the 42 terms. The long form is kept where it fits,
+  // because it mirrors the question a reader actually types; longer terms
+  // fall back to the term itself, which is what they searched for anyway.
+  const longForm = `What is ${term.term}? — Definition`;
+  // One term — "Section 138 (Negotiable Instruments Act)" — is itself
+  // 40 characters, so even the bare term overflows. The parenthetical is
+  // dropped for the tag; the H1 and the DefinedTerm name keep it.
+  const bare = term.term.replace(/\s*\([^)]*\)\s*$/, "");
+  const title =
+    longForm.length <= 39 ? longForm : term.term.length <= 39 ? term.term : bare;
   const description =
     term.shortDefinition.length > 155
       ? `${term.shortDefinition.slice(0, 152)}…`

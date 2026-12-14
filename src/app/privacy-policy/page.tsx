@@ -3,7 +3,9 @@ import Link from "next/link";
 import Section from "@/components/Section";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Judicium Arbitration",
+    // The root layout appends " | Judicium Arbitration". Writing the
+    // brand here too rendered it twice - see W4-10.
+  title: "Privacy Policy",
   description: "Privacy Policy for Judicium Arbitration. Learn how we collect, use, and protect your personal information in compliance with Indian data protection laws.",
   robots: {
     index: true,

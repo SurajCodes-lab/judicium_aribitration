@@ -3,7 +3,9 @@ import Link from "next/link";
 import Section from "@/components/Section";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | Judicium Arbitration",
+    // The root layout appends " | Judicium Arbitration". Writing the
+    // brand here too rendered it twice - see W4-10.
+  title: "Terms of Service",
   description: "Terms of Service for Judicium Arbitration. Read our terms and conditions for using our website and legal services.",
   robots: {
     index: true,

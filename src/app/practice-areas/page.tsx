@@ -9,7 +9,9 @@ import { LawIcons } from "@/components/Icons";
 const BASE_URL = "https://www.judiciumarbitration.com";
 
 export const metadata: Metadata = {
-  title: "Practice Areas | Judicium Arbitration - Expert Legal Services in North India",
+    // The root layout appends " | Judicium Arbitration". Writing the
+    // brand here too rendered it twice - see W4-10.
+  title: "Practice Areas & Legal Services",
   description: "20 practice areas — arbitration, banking, corporate, IBC, IP, RERA and more — across Delhi NCR, Chandigarh and Jaipur. 20+ years of practice.",
   // Week 10: meta keywords removed — targeting handled in visible content.
   openGraph: {

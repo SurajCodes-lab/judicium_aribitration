@@ -14,7 +14,7 @@ const BASE_URL = "https://www.judiciumarbitration.com";
 const PAGE_URL = `${BASE_URL}/glossary`;
 
 export const metadata: Metadata = {
-  title: "Arbitration & Commercial Law Glossary (India)",
+  title: "Arbitration & Commercial Law Glossary",
   description:
     "Plain-English definitions of Indian arbitration and commercial law: Section 9, Section 11, seat vs venue, CIRP, SARFAESI, RERA and 24 more terms.",
   alternates: {

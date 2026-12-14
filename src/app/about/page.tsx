@@ -10,7 +10,9 @@ import { LawIcons } from "@/components/Icons";
 const BASE_URL = "https://www.judiciumarbitration.com";
 
 export const metadata: Metadata = {
-  title: "About Us | Judicium Arbitration - Leading Legal Experts in North India",
+    // The root layout appends " | Judicium Arbitration". Writing the
+    // brand here too rendered it twice - see W4-10.
+  title: "About the Firm — Arbitration Lawyers",
   description: "Judicium Arbitration — 20+ years resolving disputes across Delhi NCR, Chandigarh & Jaipur. Meet our arbitration lawyers, mission, values & track record.",
   // Week 10: meta keywords removed — targeting handled in visible content.
   openGraph: {

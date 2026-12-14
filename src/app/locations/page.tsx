@@ -9,7 +9,9 @@ import { cityOffices } from "@/data/localBusinessSchemas";
 const BASE_URL = "https://www.judiciumarbitration.com";
 
 export const metadata: Metadata = {
-  title: "Our Locations | Judicium Arbitration — 8 Offices Across North India",
+    // The root layout appends " | Judicium Arbitration". Writing the
+    // brand here too rendered it twice - see W4-10.
+  title: "Our Offices Across North India",
   description:
     "Arbitration lawyers across 8 cities: New Delhi, Gurgaon, Noida, Chandigarh, Jaipur, Panipat, Prayagraj, Lucknow. Addresses, courts covered, booking.",
   // Week 10: meta keywords removed — targeting handled in visible content.

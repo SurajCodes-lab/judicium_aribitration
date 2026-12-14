@@ -3,7 +3,9 @@ import Link from "next/link";
 import Section from "@/components/Section";
 
 export const metadata: Metadata = {
-  title: "Disclaimer | Judicium Arbitration",
+    // The root layout appends " | Judicium Arbitration". Writing the
+    // brand here too rendered it twice - see W4-10.
+  title: "Disclaimer",
   description: "Legal disclaimer for Judicium Arbitration. Important information about the use of our website and legal services.",
   robots: {
     index: true,

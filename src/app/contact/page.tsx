@@ -8,7 +8,9 @@ import ContactForm from "@/components/ContactForm";
 import { LawIcons } from "@/components/Icons";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Judicium Arbitration - Get Legal Consultation",
+    // The root layout appends " | Judicium Arbitration". Writing the
+    // brand here too rendered it twice - see W4-10.
+  title: "Contact Us — Get Legal Consultation",
   description: "Contact arbitration lawyers in Delhi NCR, Chandigarh and Jaipur. Book a consultation — we reply within 24 hours. Call +91-9899686318.",
   // Week 10: meta keywords removed — targeting handled in visible content.
   openGraph: {

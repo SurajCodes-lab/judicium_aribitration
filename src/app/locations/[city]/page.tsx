@@ -38,7 +38,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!office) return { title: "Location Not Found" };
 
   const pageUrl = `${BASE_URL}/locations/${office.slug}`;
-  const title = `Arbitration Lawyers in ${office.city} | Judicium Arbitration`;
+  // The layout appends " | Judicium Arbitration" — including it here
+  // rendered it twice on all nine city hubs. See W4-10.
+  const title = `Arbitration Lawyers in ${office.city}`;
   // W1-08: was 216-220 chars. Lead with the demand term and the city, keep
   // the address only if it fits.
   const description = composeDescription([

@@ -34,7 +34,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const pageUrl = `${BASE_URL}/insights/${slug}`;
   return {
-    title: article.title,
+    // Short form for the tag; the full headline stays as the H1 and the
+    // OG title. See W4-09 - every article title overflowed before this.
+    title: article.seoTitle ?? article.title,
     description: clampDescription(article.metaDescription),
     // Week 10: meta keywords removed; article.keywords now feed OG article tags
     // and the BlogPosting schema `keywords` (legitimate), not a meta tag.

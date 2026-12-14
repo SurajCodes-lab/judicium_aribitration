@@ -7,8 +7,9 @@ import { insightsData } from "@/data/insights";
 const BASE_URL = "https://www.judiciumarbitration.com";
 
 export const metadata: Metadata = {
-  title:
-    "Insights | Judicium Arbitration — Indian Arbitration & ADR Analysis",
+    // The root layout appends " | Judicium Arbitration". Writing the
+    // brand here too rendered it twice - see W4-10.
+  title: "Arbitration & ADR Insights",
   description:
     "Analysis on Indian arbitration and dispute resolution: Section 9 vs 17, stamping, foreign award enforcement, RERA. By Team Judicium Arbitration.",
   // Week 10: meta keywords removed — targeting handled in visible content.
