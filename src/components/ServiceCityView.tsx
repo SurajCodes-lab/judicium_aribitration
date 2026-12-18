@@ -17,7 +17,7 @@ import {
 import { getServiceCityAngle } from "@/data/serviceCityAngles";
 import { getNoticesForService } from "@/data/noticeTypes";
 import { getSubServicesFor } from "@/data/subServices";
-import { TEL_LINK, WHATSAPP_LINK } from "@/data/contactInfo";
+import { TEL_LINK, WHATSAPP_LINK, whatsappAbout } from "@/data/contactInfo";
 
 const BASE_URL = "https://www.judiciumarbitration.com";
 
@@ -225,7 +225,7 @@ export default function ServiceCityView({
             <Button href={TEL_LINK} variant="outline" size="sm">
               Call us
             </Button>
-            <Button href={WHATSAPP_LINK} variant="outline" size="sm">
+            <Button href={whatsappAbout(`${service.title} in ${authorities.city}`)} variant="outline" size="sm">
               WhatsApp
             </Button>
           </div>

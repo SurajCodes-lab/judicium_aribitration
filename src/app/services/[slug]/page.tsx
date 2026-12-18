@@ -19,7 +19,7 @@ import { getSubServicesFor } from "@/data/subServices";
 import { getFormatsForService } from "@/data/formatTemplates";
 import { cityAuthorities } from "@/data/cityAuthorities";
 import { clampDescription } from "@/lib/seoText";
-import { TEL_LINK, WHATSAPP_LINK } from "@/data/contactInfo";
+import { TEL_LINK, WHATSAPP_LINK, whatsappAbout } from "@/data/contactInfo";
 
 const BASE_URL = "https://www.judiciumarbitration.com";
 
@@ -280,7 +280,7 @@ export default async function ServicePage({ params }: PageProps) {
             <Button href={TEL_LINK} variant="outline" size="sm">
               Call us
             </Button>
-            <Button href={WHATSAPP_LINK} variant="outline" size="sm">
+            <Button href={whatsappAbout(`${service.title}`)} variant="outline" size="sm">
               WhatsApp
             </Button>
           </div>

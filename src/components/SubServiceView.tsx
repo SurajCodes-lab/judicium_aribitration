@@ -6,7 +6,7 @@ import Button from "@/components/Button";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { SubService } from "@/data/subServices";
 import { ServiceLine } from "@/data/serviceLines";
-import { TEL_LINK, WHATSAPP_LINK } from "@/data/contactInfo";
+import { TEL_LINK, WHATSAPP_LINK, whatsappAbout } from "@/data/contactInfo";
 
 const BASE_URL = "https://www.judiciumarbitration.com";
 
@@ -215,7 +215,7 @@ export default function SubServiceView({
             <Button href={TEL_LINK} variant="outline" size="sm">
               Call us
             </Button>
-            <Button href={WHATSAPP_LINK} variant="outline" size="sm">
+            <Button href={whatsappAbout(`${sub.title}`)} variant="outline" size="sm">
               WhatsApp
             </Button>
           </div>

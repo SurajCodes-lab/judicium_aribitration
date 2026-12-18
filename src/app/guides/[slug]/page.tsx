@@ -17,7 +17,7 @@ import { getFormatBySlug } from "@/data/formatTemplates";
 import { subServices } from "@/data/subServices";
 import { pageProvenance } from "@/lib/schemaGraph";
 import { legislationIn, legislationCitations } from "@/data/legislation";
-import { TEL_LINK, WHATSAPP_LINK } from "@/data/contactInfo";
+import { TEL_LINK, WHATSAPP_LINK, whatsappAbout } from "@/data/contactInfo";
 
 const BASE_URL = "https://www.judiciumarbitration.com";
 
@@ -552,7 +552,7 @@ export default async function GuidePage({ params }: PageProps) {
             <Button href={TEL_LINK} variant="outline">
               Call this office
             </Button>
-            <Button href={WHATSAPP_LINK} variant="outline">
+            <Button href={whatsappAbout(`${g.title}`, { askForDocument: false })} variant="outline">
               WhatsApp
             </Button>
           </div>

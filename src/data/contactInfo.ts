@@ -101,3 +101,101 @@ export function whatsappWithMessage(parts: {
     lines.join("\n")
   )}`;
 }
+
+/**
+ * A WhatsApp link that already knows what the visitor is holding.
+ *
+ * Every WhatsApp button on the site used the same generic prefill — "I would
+ * like to discuss a dispute and book a consultation" — whether the visitor
+ * was on the DRC-01 page, the cheque bounce page or a gratuity guide. That
+ * costs twice over: the visitor has to explain their situation from scratch
+ * at the exact moment of intent, and every message reaching the firm looks
+ * identical, so nothing can be triaged by urgency.
+ *
+ * The plan specifies the better mechanism and calls it the strongest
+ * available in this market:
+ *
+ *   "the client already holds the document, the step costs them nothing, and
+ *    the enquiry reaches the firm while the matter is live."
+ *
+ * So the message names the document and asks for a photo of it. The visitor
+ * taps once and attaches; the firm receives a qualified enquiry with the
+ * thing it actually needs in order to advise.
+ */
+export function whatsappAbout(subject: string, opts?: { askForDocument?: boolean }): string {
+  const ask = opts?.askForDocument ?? true;
+  const body = ask
+    ? `Hello Judicium Arbitration. I need help with: ${subject}. I am attaching a photo of the document — please tell me how long I have and what it will involve.`
+    : `Hello Judicium Arbitration. I need help with: ${subject}. Please tell me what this will involve.`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(body)}`;
+}
+
+/**
+ * A readable subject derived from the URL, for the site-wide floating button.
+ *
+ * The floating contact cluster renders on every page from the root layout, so
+ * it cannot be handed the page's own data without pulling every dataset into
+ * the client bundle. Deriving the subject from the path costs nothing and is
+ * accurate enough to be useful: "/services/gst-notice-reply/drc-01-show-cause-notice"
+ * becomes "DRC-01 show cause notice", which is exactly what the visitor would
+ * have typed anyway.
+ */
+const ACRONYMS = new Set([
+  "gst", "drc", "asmt", "reg", "apl", "tds", "roc", "llp", "nclt", "drt",
+  "rera", "msme", "ibc", "cirp", "din", "kyc", "esi", "pf", "posh", "fssai",
+  "mcd", "ndmc", "dpcc", "itc", "noc",
+]);
+
+export function subjectFromPath(pathname: string): string | null {
+  const seg = pathname
+    .split("?")[0]
+    .split("#")[0]
+    .replace(/\/+$/, "")
+    .split("/")
+    .filter(Boolean);
+  if (seg.length === 0) return null;
+
+  // Hubs and legal pages carry no specific subject worth naming.
+  const SKIP = new Set([
+    "about", "contact", "team", "tools", "guides", "glossary", "insights",
+    "services", "locations", "practice-areas", "formats", "privacy-policy",
+    "terms-of-service", "disclaimer",
+  ]);
+  const last = seg[seg.length - 1];
+  if (seg.length === 1 && SKIP.has(last)) return null;
+
+  const words = last.split("-");
+  const out: string[] = [];
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const isAcronym = ACRONYMS.has(w.toLowerCase());
+
+    // "drc" + "01" is a form number, not two words: DRC-01, ASMT-10, REG-17.
+    if (isAcronym && /^\d+$/.test(words[i + 1] ?? "")) {
+      out.push(`${w.toUpperCase()}-${words[i + 1]}`);
+      i += 1;
+      continue;
+    }
+    if (isAcronym) {
+      out.push(w.toUpperCase());
+      continue;
+    }
+    // "148a" is a section number with a sub-clause letter: 148A.
+    if (/^\d+[a-z]$/.test(w)) {
+      out.push(w.slice(0, -1) + w.slice(-1).toUpperCase());
+      continue;
+    }
+    // A lone letter after a section number is a sub-clause: 148A(b).
+    if (/^[a-z]$/.test(w) && out.length > 0 && /\d/.test(out[out.length - 1])) {
+      out[out.length - 1] += `(${w})`;
+      continue;
+    }
+    if (/^\d+$/.test(w)) {
+      out.push(w);
+      continue;
+    }
+    out.push(w.charAt(0).toUpperCase() + w.slice(1));
+  }
+  return out.join(" ");
+}
+

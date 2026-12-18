@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { LawIcons } from "./Icons";
 import {
   WHATSAPP_LINK,
+  whatsappAbout,
+  subjectFromPath,
   TEL_LINK,
   MAILTO_LINK,
   PHONE_DISPLAY,
@@ -25,6 +28,15 @@ import { trackContact } from "@/lib/analytics";
  * safe-area inset so it never overlaps mobile system UI.
  */
 export default function FloatingContact() {
+  const pathname = usePathname();
+  // Contextual where the page has a subject worth naming, generic on hubs.
+  // See subjectFromPath in contactInfo.ts for why this is derived from the
+  // URL rather than passed in.
+  const subject = subjectFromPath(pathname ?? "/");
+  const waHref = subject
+    ? whatsappAbout(subject, { askForDocument: false })
+    : WHATSAPP_LINK;
+
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -93,7 +105,7 @@ export default function FloatingContact() {
           </button>
 
           <a
-            href={WHATSAPP_LINK}
+            href={waHref}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackContact("whatsapp", "floating_widget")}
@@ -121,7 +133,7 @@ export default function FloatingContact() {
           <span className="text-[11px] font-semibold tracking-wide">Call</span>
         </a>
         <a
-          href={WHATSAPP_LINK}
+          href={waHref}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackContact("whatsapp", "mobile_bar")}
