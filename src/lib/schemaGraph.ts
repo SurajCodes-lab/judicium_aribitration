@@ -44,6 +44,7 @@ export const LAYER_PUBLISHED = {
   week2: "2026-11-24",
   week2b: "2026-11-28",
   week4: "2026-12-09",
+  week5: "2026-12-18",
 } as const;
 
 export type LayerKey = keyof typeof LAYER_PUBLISHED;

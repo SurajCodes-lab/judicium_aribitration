@@ -175,6 +175,22 @@ export default function Header() {
       ],
     },
     {
+      label: "Tools",
+      href: "/tools",
+      children: [
+        {
+          label: "Notice decoder",
+          href: "/tools/notice-decoder",
+          detail: "What is this notice, and how long do I have?",
+        },
+        {
+          label: "Reply deadline calculator",
+          href: "/tools/notice-reply-deadline-calculator",
+          detail: "Enter the date served, see the deadlines that follow",
+        },
+      ],
+    },
+    {
       label: "Locations",
       href: "/locations",
       children: [

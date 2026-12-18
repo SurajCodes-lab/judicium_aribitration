@@ -268,6 +268,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...supportPages,
     // Service x city pages
     ...serviceCityPages,
+    // Free tools. The plan's note against this page type is "attracts links
+    // and captures enquiries", so they carry a high priority.
+    {
+      url: `${BASE_URL}/tools`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/tools/notice-decoder`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
+      url: `${BASE_URL}/tools/notice-reply-deadline-calculator`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
     // Information and guide pages — the plan's principal link target, so
     // they carry a high priority relative to their newness.
     {

@@ -17,6 +17,7 @@ export default function Footer() {
     { label: "Services", href: "/services" },
     { label: "Formats", href: "/formats" },
     { label: "Guides", href: "/guides" },
+    { label: "Tools", href: "/tools" },
     { label: "Practice Areas", href: "/practice-areas" },
     { label: "Locations", href: "/locations" },
     { label: "Insights", href: "/insights" },

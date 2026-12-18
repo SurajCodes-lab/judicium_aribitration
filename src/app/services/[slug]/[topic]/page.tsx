@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { getDeadlineRule } from "@/data/noticeDeadlines";
 import { legislationIn, legislationCitations } from "@/data/legislation";
 import { pageProvenance } from "@/lib/schemaGraph";
 import Link from "next/link";
@@ -248,6 +249,7 @@ export default async function NoticePage({ params }: PageProps) {
 
   const schemas = buildSchemas(n, parent.title);
   const related = getRelatedNotices(n.parentSlug, n.slug);
+  const hasCalculator = Boolean(getDeadlineRule(n.slug));
   const format = getFormatForNotice(n.slug);
 
   return (
@@ -316,6 +318,18 @@ export default async function NoticePage({ params }: PageProps) {
                 <p className="text-sm sm:text-base text-foreground/90 leading-relaxed">
                   {n.deadline}
                 </p>
+
+                {/* Straight from the deadline statement into the tool that
+                    turns it into a date. The calculator was reachable only
+                    from the nav otherwise — the W2-09 condition. */}
+                {hasCalculator && (
+                  <Link
+                    href="/tools/notice-reply-deadline-calculator"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold-primary hover:underline"
+                  >
+                    Work out your date with the deadline calculator &rarr;
+                  </Link>
+                )}
               </div>
             </div>
           </div>
@@ -480,6 +494,37 @@ export default async function NoticePage({ params }: PageProps) {
                 </p>
               </details>
             ))}
+          </div>
+        </div>
+      </Section>
+
+      {/* Tools — contextual, on the page where they are actually useful. */}
+      <Section>
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <Link
+              href="/tools/notice-decoder"
+              className="group rounded-xl border border-gold-primary/20 bg-gold-primary/5 p-5 hover:border-gold-primary/50 transition-colors"
+            >
+              <span className="block text-white group-hover:text-gold-primary font-semibold mb-1.5 transition-colors">
+                Holding a different notice?
+              </span>
+              <span className="block text-sm text-foreground/65 leading-relaxed">
+                Type the form number and find out what it is and how long you
+                have.
+              </span>
+            </Link>
+            <Link
+              href="/tools/notice-reply-deadline-calculator"
+              className="group rounded-xl border border-gold-primary/20 bg-gold-primary/5 p-5 hover:border-gold-primary/50 transition-colors"
+            >
+              <span className="block text-white group-hover:text-gold-primary font-semibold mb-1.5 transition-colors">
+                Work out your deadline
+              </span>
+              <span className="block text-sm text-foreground/65 leading-relaxed">
+                Enter the date it was served and see the dates that follow.
+              </span>
+            </Link>
           </div>
         </div>
       </Section>
