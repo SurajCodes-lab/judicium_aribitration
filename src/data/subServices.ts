@@ -250,7 +250,7 @@ export const subServices: SubService[] = [
       {
         question: "Can credit be denied because my supplier did not pay the tax?",
         answer:
-          "Section 16(2)(c) conditions credit on the tax having been actually paid to the government, and departments invoke it routinely. The position is contested: several High Courts have read the provision down where the recipient acted bona fide, holds a valid invoice, received the goods or services and paid the supplier including the tax. The defence turns heavily on that documentation.",
+          "Yes, and departments do so routinely. Section 16(2)(c) conditions credit on the tax having been actually paid to the government, and departments invoke it routinely. The position is contested: several High Courts have read the provision down where the recipient acted bona fide, holds a valid invoice, received the goods or services and paid the supplier including the tax. The defence turns heavily on that documentation.",
       },
       {
         question: "My credit has been blocked under Rule 86A.",
@@ -728,7 +728,7 @@ export const subServices: SubService[] = [
       {
         question: "Can the Section 234E fee be contested?",
         answer:
-          "The fee for late filing of a TDS statement has been upheld in principle, but its levy for periods before the enabling machinery provision came into force has been successfully challenged. Whether it is contestable depends on the period involved, so the dates are the first thing to check.",
+          "In limited circumstances. The fee for late filing of a TDS statement has been upheld in principle, but its levy for periods before the enabling machinery provision came into force has been successfully challenged. Whether it is contestable depends on the period involved, so the dates are the first thing to check.",
       },
     ],
     order: 10,
@@ -1138,7 +1138,7 @@ export const subServices: SubService[] = [
       {
         question: "Can a disqualified director be restored?",
         answer:
-          "Disqualification under Section 164(2) runs for five years from the default and attaches to the individual in every company. Relief has been obtained by writ in appropriate cases, particularly where the company was struck off and the director had no opportunity to regularise, but it is not automatic.",
+          "Not before the period expires. Disqualification under Section 164(2) runs for five years from the default and attaches to the individual in every company. Relief has been obtained by writ in appropriate cases, particularly where the company was struck off and the director had no opportunity to regularise, but it is not automatic.",
       },
     ],
     order: 16,
@@ -1887,7 +1887,7 @@ export const subServices: SubService[] = [
       {
         question: "Can a company's directors be prosecuted?",
         answer:
-          "Section 141 extends liability to persons in charge of and responsible to the company for the conduct of its business at the relevant time. The complaint must contain specific averments to that effect; a bare assertion that someone was a director is not enough, and such complaints are regularly quashed.",
+          "Yes. Section 141 extends liability to persons in charge of and responsible to the company for the conduct of its business at the relevant time. The complaint must contain specific averments to that effect; a bare assertion that someone was a director is not enough, and such complaints are regularly quashed.",
       },
     ],
     order: 27,

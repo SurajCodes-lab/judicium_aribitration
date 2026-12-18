@@ -167,7 +167,7 @@ export const serviceLines: ServiceLine[] = [
       {
         question: "Can input tax credit be denied because my supplier did not pay?",
         answer:
-          "Section 16(2)(c) conditions credit on tax having been actually paid to the government, and departments routinely invoke it when a supplier defaults. The position is contested, and several High Courts have read the provision down where the recipient acted bona fide and holds valid invoices and proof of payment. The defence turns heavily on documentation.",
+          "Yes, and departments do so routinely. Section 16(2)(c) conditions credit on tax having been actually paid to the government, and departments routinely invoke it when a supplier defaults. The position is contested, and several High Courts have read the provision down where the recipient acted bona fide and holds valid invoices and proof of payment. The defence turns heavily on documentation.",
       },
       {
         question: "My GST registration is proposed for cancellation. What do I do?",
@@ -381,7 +381,7 @@ export const serviceLines: ServiceLine[] = [
       {
         question: "Can a director be prosecuted for a company's bounced cheque?",
         answer:
-          "Section 141 extends liability to persons who were in charge of and responsible to the company for the conduct of its business at the relevant time. The complaint must contain specific averments to that effect — a bare assertion that someone was a director is not enough, and complaints lacking those averments are regularly quashed.",
+          "Yes. Section 141 extends liability to persons who were in charge of and responsible to the company for the conduct of its business at the relevant time. The complaint must contain specific averments to that effect — a bare assertion that someone was a director is not enough, and complaints lacking those averments are regularly quashed.",
       },
       {
         question: "What is interim compensation under Section 143A?",
@@ -712,7 +712,7 @@ export const serviceLines: ServiceLine[] = [
       {
         question: "Was my termination legal if there was no inquiry?",
         answer:
-          "For a workman dismissed on grounds of misconduct, a domestic inquiry complying with natural justice is ordinarily required — a charge sheet, an opportunity to respond, and a hearing. Dismissal without one is frequently set aside, although the employer may be permitted to justify the dismissal by leading evidence before the Labour Court. Section 11A also allows the court to interfere with the punishment where it is disproportionate.",
+          "Ordinarily no. For a workman dismissed on grounds of misconduct, a domestic inquiry complying with natural justice is ordinarily required — a charge sheet, an opportunity to respond, and a hearing. Dismissal without one is frequently set aside, although the employer may be permitted to justify the dismissal by leading evidence before the Labour Court. Section 11A also allows the court to interfere with the punishment where it is disproportionate.",
       },
       {
         question: "Who counts as a workman?",

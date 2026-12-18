@@ -360,7 +360,7 @@ export default function AboutPage() {
                         </div>
                       </div>
                       <div className="flex-1 pt-2">
-                        <h4 className="text-lg font-semibold text-gold-secondary mb-1">{milestone.event}</h4>
+                        <h3 className="text-lg font-semibold text-gold-secondary mb-1">{milestone.event}</h3>
                         <p className="text-sm text-foreground/70">{milestone.description}</p>
                       </div>
                     </div>

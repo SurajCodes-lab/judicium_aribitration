@@ -152,7 +152,7 @@ export default function HomeContent({
                     <div className="w-16 h-16 mx-auto mb-4 bg-gold-primary/10 border border-gold-primary/30 rounded-2xl flex items-center justify-center group-hover:bg-gold-primary/20 group-hover:border-gold-primary/50 transition-all">
                       <item.Icon className="w-8 h-8 text-gold-primary" />
                     </div>
-                    <h4 className="text-white font-bold mb-2">{item.title}</h4>
+                    <h3 className="text-white font-bold mb-2">{item.title}</h3>
                     <p className="text-white/50 text-sm">{item.desc}</p>
                   </div>
                 ))}
@@ -446,7 +446,7 @@ export default function HomeContent({
                     <div className={`w-14 h-14 mx-auto mb-4 bg-linear-to-br ${item.color} rounded-xl flex items-center justify-center shadow-lg`}>
                       <item.Icon className="w-7 h-7 text-black" />
                     </div>
-                    <h4 className="text-white font-bold mb-2">{item.title}</h4>
+                    <h3 className="text-white font-bold mb-2">{item.title}</h3>
                     <p className="text-gold-primary text-sm break-all">{item.value}</p>
                   </a>
                 ) : (
@@ -454,7 +454,7 @@ export default function HomeContent({
                     <div className={`w-14 h-14 mx-auto mb-4 bg-linear-to-br ${item.color} rounded-xl flex items-center justify-center shadow-lg`}>
                       <item.Icon className="w-7 h-7 text-black" />
                     </div>
-                    <h4 className="text-white font-bold mb-2">{item.title}</h4>
+                    <h3 className="text-white font-bold mb-2">{item.title}</h3>
                     <p className="text-white/60 text-sm">{item.value}</p>
                   </div>
                 )}

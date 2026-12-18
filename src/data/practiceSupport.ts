@@ -729,7 +729,7 @@ export const practiceSupport: PracticeSupport[] = [
       {
         question: "Is there a pre-deposit to appeal a DRT order?",
         answer:
-          "An appeal to the Debts Recovery Appellate Tribunal under Section 18 requires a statutory pre-deposit of a proportion of the debt, which the Appellate Tribunal may reduce in recorded circumstances but cannot waive entirely.",
+          "Yes. An appeal to the Debts Recovery Appellate Tribunal under Section 18 requires a statutory pre-deposit of a proportion of the debt, which the Appellate Tribunal may reduce in recorded circumstances but cannot waive entirely.",
       },
       {
         question: "Should I file a writ petition instead?",

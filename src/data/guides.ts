@@ -720,7 +720,7 @@ export const guides: Guide[] = [
       {
         question: "Can a medium enterprise use MSME Samadhaan?",
         answer:
-          "The delayed payment provisions protect micro and small enterprises as suppliers. A medium enterprise does not get the benefit of the interest provisions in the same way, and would ordinarily pursue recovery through a civil suit or arbitration under its contract.",
+          "No. The delayed payment provisions protect micro and small enterprises as suppliers. A medium enterprise does not get the benefit of the interest provisions in the same way, and would ordinarily pursue recovery through a civil suit or arbitration under its contract.",
       },
     ],
     relatedSubServices: ["execution-enforcement-of-decrees"],
@@ -1161,7 +1161,7 @@ export const guides: Guide[] = [
       {
         title: "Consider insolvency where the debtor is a company",
         detail:
-          "An unsatisfied award evidencing an undisputed operational debt may support a petition under the Insolvency and Bankruptcy Code. The leverage of that threat is often greater than the realistic recovery from the process, and it should be used deliberately rather than reflexively.",
+          "Sometimes, but it is not a recovery mechanism. An unsatisfied award evidencing an undisputed operational debt may support a petition under the Insolvency and Bankruptcy Code. The leverage of that threat is often greater than the realistic recovery from the process, and it should be used deliberately rather than reflexively.",
       },
     ],
     mistakes: [
@@ -1201,7 +1201,7 @@ export const guides: Guide[] = [
       {
         question: "Can I use insolvency proceedings to enforce an award?",
         answer:
-          "An unsatisfied award evidencing an undisputed operational debt may support a petition under the Insolvency and Bankruptcy Code. It is a powerful lever, but it is not a recovery mechanism in itself and is inappropriate where the debt is genuinely disputed.",
+          "Sometimes, but it is not a recovery mechanism. An unsatisfied award evidencing an undisputed operational debt may support a petition under the Insolvency and Bankruptcy Code. It is a powerful lever, but it is not a recovery mechanism in itself and is inappropriate where the debt is genuinely disputed.",
       },
     ],
     relatedSubServices: ["execution-enforcement-of-decrees", "operational-creditor-petition"],
@@ -1331,7 +1331,7 @@ export const guides: Guide[] = [
       {
         question: "Will I get my job back if the termination was illegal?",
         answer:
-          "Reinstatement is a possible remedy, with or without back wages, but compensation in lieu of reinstatement is increasingly the practical outcome — particularly where significant time has passed or the relationship has broken down.",
+          "Sometimes. Reinstatement is a possible remedy, with or without back wages, but compensation in lieu of reinstatement is increasingly the practical outcome — particularly where significant time has passed or the relationship has broken down.",
       },
       {
         question: "Should I sign a full and final settlement?",

@@ -457,7 +457,7 @@ export const practiceAreasData: PracticeArea[] = [
         },
         {
           question: "Do I need CCI or RBI approval for an M&A deal in India?",
-          answer: "CCI approval is required where the transaction crosses the combination thresholds under the Competition Act, 2002, while RBI/FEMA compliance applies to any deal involving foreign investment or remittance, including pricing-guideline and reporting requirements. Judicium Arbitration advises acquirers in Delhi NCR on mapping all applicable regulatory approvals before signing."
+          answer: "It depends on the deal. CCI approval is required where the transaction crosses the combination thresholds under the Competition Act, 2002, while RBI/FEMA compliance applies to any deal involving foreign investment or remittance, including pricing-guideline and reporting requirements. Judicium Arbitration advises acquirers in Delhi NCR on mapping all applicable regulatory approvals before signing."
         },
         {
           question: "What is the role of due diligence in an acquisition?",
@@ -979,7 +979,7 @@ export const practiceAreasData: PracticeArea[] = [
         },
         {
           question: "Are the new Labour Codes in force in India?",
-          answer: "India has consolidated 29 central labour laws into four Labour Codes covering wages, industrial relations, social security, and occupational safety, and these have been enacted but await full implementation pending notification of rules by the Centre and States. Employers should begin aligning wage structures, contracts, and policies now, as the Codes will significantly change definitions of wages, working hours, and compliance obligations."
+          answer: "Not fully. India has consolidated 29 central labour laws into four Labour Codes covering wages, industrial relations, social security, and occupational safety, and these have been enacted but await full implementation pending notification of rules by the Centre and States. Employers should begin aligning wage structures, contracts, and policies now, as the Codes will significantly change definitions of wages, working hours, and compliance obligations."
         }
       ]
     }
@@ -1406,7 +1406,7 @@ export const practiceAreasData: PracticeArea[] = [
         },
         {
           question: "Is anticipatory bail available in economic offence cases?",
-          answer: "Anticipatory bail under Section 438 CrPC (now Section 482 of the Bharatiya Nagarik Suraksha Sanhita) can be sought in many economic offence cases, but for PMLA matters courts apply the stringent twin conditions of Section 45, requiring the court to be satisfied that the accused is not guilty and unlikely to reoffend. Courts weigh the gravity of the offence, flight risk, and the need for custodial interrogation."
+          answer: "Yes. Anticipatory bail under Section 438 CrPC (now Section 482 of the Bharatiya Nagarik Suraksha Sanhita) can be sought in many economic offence cases, but for PMLA matters courts apply the stringent twin conditions of Section 45, requiring the court to be satisfied that the accused is not guilty and unlikely to reoffend. Courts weigh the gravity of the offence, flight risk, and the need for custodial interrogation."
         },
         {
           question: "What is a Fugitive Economic Offender under Indian law?",
@@ -1665,7 +1665,7 @@ export const practiceAreasData: PracticeArea[] = [
         },
         {
           question: "Is arbitration allowed for insurance claim disputes in India?",
-          answer: "Insurance policies often contain arbitration clauses, but these typically apply only to disputes over the quantum of a claim once liability is admitted, not to disputes where the insurer wholly denies liability. Where liability itself is repudiated, the matter is usually pursued before consumer or civil forums. The exact scope depends on the policy wording and the Arbitration and Conciliation Act, 1996."
+          answer: "Only in part. Insurance policies often contain arbitration clauses, but these typically apply only to disputes over the quantum of a claim once liability is admitted, not to disputes where the insurer wholly denies liability. Where liability itself is repudiated, the matter is usually pursued before consumer or civil forums. The exact scope depends on the policy wording and the Arbitration and Conciliation Act, 1996."
         },
         {
           question: "What is the limitation period for filing an insurance claim dispute?",

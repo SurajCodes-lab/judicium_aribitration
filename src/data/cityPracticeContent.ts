@@ -133,7 +133,7 @@ export const cityPracticeMap: Record<string, CityPracticeEntry[]> = {
         {
           question: "Is my shareholders' agreement enforceable against a Delhi company?",
           answer:
-            "A shareholders' agreement is enforceable as a contract under the Indian Contract Act, 1872, but to bind the company and third parties, key terms such as transfer restrictions and board nomination rights should also be written into the Articles of Association. Judicium Arbitration drafts and negotiates SHAs for promoters and investors in Delhi and ensures the Articles are aligned.",
+            "Yes, between the shareholders. A shareholders' agreement is enforceable as a contract under the Indian Contract Act, 1872, but to bind the company and third parties, key terms such as transfer restrictions and board nomination rights should also be written into the Articles of Association. Judicium Arbitration drafts and negotiates SHAs for promoters and investors in Delhi and ensures the Articles are aligned.",
         },
       ],
     },

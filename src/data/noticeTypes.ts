@@ -294,7 +294,7 @@ export const noticeTypes: NoticeType[] = [
       {
         question: "Can I keep trading while cancellation is pending?",
         answer:
-          "Until the cancellation order is passed the registration remains valid and you should continue to comply. Once cancelled, you cannot collect tax or issue tax invoices, and doing so attracts penalty. Supplies made in the interim still carry liability, so this is not a period to trade through casually.",
+          "Yes. Until the cancellation order is passed the registration remains valid and you should continue to comply. Once cancelled, you cannot collect tax or issue tax invoices, and doing so attracts penalty. Supplies made in the interim still carry liability, so this is not a period to trade through casually.",
       },
       {
         question: "The cancellation is backdated. Does that matter?",
@@ -909,12 +909,12 @@ export const noticeTypes: NoticeType[] = [
       {
         question: "Is attendance at conciliation compulsory?",
         answer:
-          "The officer has power to require attendance and non-appearance is recorded against the absent party. More practically, conciliation is the least expensive stage at which the dispute can end, and declining to engage simply moves the matter to the Labour Court with your position unstated.",
+          "In practice yes. The officer has power to require attendance and non-appearance is recorded against the absent party. More practically, conciliation is the least expensive stage at which the dispute can end, and declining to engage simply moves the matter to the Labour Court with your position unstated.",
       },
       {
         question: "Is a settlement in conciliation binding?",
         answer:
-          "A settlement arrived at in the course of conciliation proceedings and recorded under Section 12(3) is binding under Section 18(3) — not only on the parties present but, in a collective dispute, on all workmen of the establishment. That is why it should not be signed without understanding exactly what is being settled and what is being given up.",
+          "Yes. A settlement arrived at in the course of conciliation proceedings and recorded under Section 12(3) is binding under Section 18(3) — not only on the parties present but, in a collective dispute, on all workmen of the establishment. That is why it should not be signed without understanding exactly what is being settled and what is being given up.",
       },
       {
         question: "What happens if conciliation fails?",

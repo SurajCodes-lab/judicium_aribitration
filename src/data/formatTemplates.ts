@@ -275,12 +275,12 @@ export const formatTemplates: FormatTemplate[] = [
       {
         question: "Can I ask for more time to reply?",
         answer:
-          "An extension can be requested, and is commonly granted once where the request is made in writing before the period expires and gives a reason. Requesting after the deadline has passed is a materially weaker position.",
+          "Yes. An extension can be requested, and is commonly granted once where the request is made in writing before the period expires and gives a reason. Requesting after the deadline has passed is a materially weaker position.",
       },
       {
         question: "Do I have a right to a personal hearing?",
         answer:
-          "Section 75(4) requires an opportunity of hearing where a request is received in writing, or where an adverse decision is contemplated. Orders passed without that opportunity are regularly set aside, so the request should be made expressly in the reply rather than assumed.",
+          "Yes, if you ask for one. Section 75(4) requires an opportunity of hearing where a request is received in writing, or where an adverse decision is contemplated. Orders passed without that opportunity are regularly set aside, so the request should be made expressly in the reply rather than assumed.",
       },
     ],
     order: 2,
@@ -867,7 +867,7 @@ export const formatTemplates: FormatTemplate[] = [
       {
         question: "Can I be dismissed without an inquiry?",
         answer:
-          "For a workman alleged to have committed misconduct, a domestic inquiry complying with natural justice is ordinarily required. Dismissal without one is frequently set aside, although the employer may be permitted to justify the dismissal by evidence before the Labour Court. Section 11A also allows the court to reduce a punishment it finds disproportionate.",
+          "Ordinarily no. For a workman alleged to have committed misconduct, a domestic inquiry complying with natural justice is ordinarily required. Dismissal without one is frequently set aside, although the employer may be permitted to justify the dismissal by evidence before the Labour Court. Section 11A also allows the court to reduce a punishment it finds disproportionate.",
       },
     ],
     order: 8,
@@ -1701,7 +1701,7 @@ export const formatTemplates: FormatTemplate[] = [
       {
         question: "Does the buyer have to participate?",
         answer:
-          "The Council proceeds whether or not the buyer engages, and an award can be made in its absence. The buyer's real difficulty comes afterwards: Section 19 requires a deposit of seventy-five per cent of the awarded amount before any application to set aside the award will be entertained.",
+          "No. The Council proceeds whether or not the buyer engages, and an award can be made in its absence. The buyer's real difficulty comes afterwards: Section 19 requires a deposit of seventy-five per cent of the awarded amount before any application to set aside the award will be entertained.",
       },
       {
         question: "What if I registered on Udyam after the invoices?",
